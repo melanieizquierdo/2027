@@ -1302,8 +1302,14 @@ html.is-lens * {
         transition: transform 0.85s cubic-bezier(0.55, 0, 0.25, 1) 0.05s;   /* CLOSING: how long it takes to go back up, and the short wait before it starts */    
     }
 
+        /* NAVIGATION */
+
+    .site-navbar {
+        padding-top: 30px;   /* it was 20px. A bigger number lowers the name and menu button */
+    }
+
     .site-navbar::after {
-        --fade: 110px;
+        --fade: 120px;
     }
 
     .site-navbar.menu-open .menu-overlay {
@@ -1527,7 +1533,7 @@ html.is-lens * {
     }
 
     .contact-content {
-        top: 80px;   /* space above the contact contents on a phone. Raise it to lower everything more */
+        top: 90px;   /* space above the contact contents on a phone. Raise it to lower everything more */
         flex-direction: column;   /* stacked */
         align-items: flex-start;
         gap: 40px;   /* space between the blocks */
