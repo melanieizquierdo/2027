@@ -1303,7 +1303,7 @@ html.is-lens * {
     }
 
     .site-navbar::after {
-        --fade: 90px;
+        --fade: 110px;
     }
 
     .site-navbar.menu-open .menu-overlay {
@@ -1527,7 +1527,7 @@ html.is-lens * {
     }
 
     .contact-content {
-        top: 90px;   /* space above the contact contents on a phone. Raise it to lower everything more */
+        top: 80px;   /* space above the contact contents on a phone. Raise it to lower everything more */
         flex-direction: column;   /* stacked */
         align-items: flex-start;
         gap: 40px;   /* space between the blocks */
@@ -1569,7 +1569,7 @@ html.is-lens * {
         .contact-wordmark {
         font-size: 32.7vw;
         left: calc(var(--page-padding) - 0.035em);   /* the C's curve starts a little inside its box, so this pulls the ink onto the padding line */
-        bottom: 0em; 
+        bottom: 0.15em; 
     }
 
     /* NO TRANSITIONS WHILE THE WINDOW IS BEING RESIZED (script.js adds this class) */
