@@ -905,7 +905,7 @@ html.is-lens .cursor-glow {
    ========================================================================== */
 
 .contact-section {
-    margin-top: 65px;   /* the gap between About and Contact */
+    margin-top: 70px;   /* the gap between About and Contact */
 
     width: 100%;
 height: calc(100vh - 80px);    /* 80px shorter than a full screen. Raise it for a shorter section */
@@ -1429,7 +1429,7 @@ html.is-lens * {
     }
 
     .work-grid {
-        gap: 20px;
+        gap: 30px;
         margin-top: 0;   /* on phones the cards are centered, so they no longer follow the title's top */
     }
 
@@ -1438,7 +1438,7 @@ html.is-lens * {
     }
 
     .work-image {
-        aspect-ratio: 3 / 2;
+        aspect-ratio: 4 / 3;
         border-radius: 14px;
     }
 
@@ -1521,7 +1521,7 @@ html.is-lens * {
        message, buttons and credit, then links, then clock */
 
     .contact-section {
-        margin-top: -15px;   /* keeps the phone spacing as it was */
+        margin-top: -10px;   /* keeps the phone spacing as it was */
         padding-top: 0;
     }
 
@@ -1579,6 +1579,7 @@ html.is-lens * {
 }
 
 }
+
 
 
 
