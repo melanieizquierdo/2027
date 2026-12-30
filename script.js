@@ -424,6 +424,13 @@ function fitContactWordmark() {
 
     if (!wordmark) return;
 
+        // on phones the CSS sets the size and position (the canvas measuring is unreliable there)
+    if (window.matchMedia("(max-width: 760px)").matches) {
+        wordmark.style.fontSize = "";
+        wordmark.style.transform = "";
+        return;
+    }
+
     const ctx = document.createElement("canvas").getContext("2d");
 
     const section = wordmark.closest(".contact-section");
