@@ -134,35 +134,38 @@ html.is-lens .cursor-glow {
     text-transform: uppercase;
 }
 
-/* Blurred dark veil behind the navbar */
+/* Dark veil behind the navbar */
+/* Dark veil behind the navbar */
 .site-navbar::after {
+    --fade: 110px;   /* length of the fade below the nav. Bigger = longer and softer */
+
     content: "";
     position: absolute;
 
-    /* Extend above the navbar to prevent a sharp top edge */
-    top: -60px;
-    left: -80px;
-    width: calc(100% + 160px);
-
-    /* Controls the gradient length below the navbar */
-    height: calc(100% + 150px);
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: calc(100% + var(--fade));
 
     z-index: -1;
     pointer-events: none;
 
+    /* an eased fade: slow start, faster middle, slow end, so there's no visible edge */
     background: linear-gradient(
         to bottom,
-        var(--bg-base) 0%,
-        var(--bg-base) 72%, /* fully dark area */
-        color-mix(in srgb, var(--bg-base) 97%, transparent) 78%,
-        color-mix(in srgb, var(--bg-base) 88%, transparent) 84%,
-        color-mix(in srgb, var(--bg-base) 65%, transparent) 90%,
-        color-mix(in srgb, var(--bg-base) 30%, transparent) 96%,
+        var(--bg-base) 0,
+        var(--bg-base) calc(100% - var(--fade)),   /* fully dark down to the bottom of the nav */
+        color-mix(in srgb, var(--bg-base) 97%, transparent) calc(100% - var(--fade) * 0.9),
+        color-mix(in srgb, var(--bg-base) 90%, transparent) calc(100% - var(--fade) * 0.8),
+        color-mix(in srgb, var(--bg-base) 78%, transparent) calc(100% - var(--fade) * 0.7),
+        color-mix(in srgb, var(--bg-base) 65%, transparent) calc(100% - var(--fade) * 0.6),
+        color-mix(in srgb, var(--bg-base) 50%, transparent) calc(100% - var(--fade) * 0.5),
+        color-mix(in srgb, var(--bg-base) 35%, transparent) calc(100% - var(--fade) * 0.4),
+        color-mix(in srgb, var(--bg-base) 22%, transparent) calc(100% - var(--fade) * 0.3),
+        color-mix(in srgb, var(--bg-base) 10%, transparent) calc(100% - var(--fade) * 0.2),
+        color-mix(in srgb, var(--bg-base) 3%, transparent) calc(100% - var(--fade) * 0.1),
         transparent 100%
     );
-
-    /* Softens the transition into the page content */
-    filter: blur(20px);
 }
 
 .nav-links,
@@ -251,6 +254,13 @@ html.is-lens .cursor-glow {
     display: none;
 }
 
+.brand {
+    word-spacing: -0.3em;   /* the gap in MELANIE IZQUIERDO. More negative = closer */
+}
+
+.hero-location {
+    word-spacing: -0.3em;   /* the gap in SCROLL DOWN */
+}
 
 /* ==========================================================================
    SHARED HOME + WORK HORIZONTAL SCROLL
@@ -590,7 +600,7 @@ html.is-lens .cursor-glow {
     color: inherit;
     text-decoration: none;
 
-    opacity: 0.55;                   /* resting opacity, the same as the "other cards" when one is hovered */
+    opacity: 0.3;                   /* resting opacity, the same as the "other cards" when one is hovered */
     transition: opacity 0.4s ease;  /* how fast it brightens when you start scrolling */
 }
 
@@ -898,8 +908,8 @@ html.is-lens .cursor-glow {
     margin-top: 65px;   /* the gap between About and Contact */
 
     width: 100%;
-height: calc(100vh - 0px);    /* 80px shorter than a full screen. Raise it for a shorter section */
-height: calc(100svh - 0px);
+height: calc(100vh - 10px);    /* 80px shorter than a full screen. Raise it for a shorter section */
+height: calc(100svh - 10px);
 
     overflow: hidden;
     isolation: isolate;
@@ -1292,6 +1302,10 @@ html.is-lens * {
         transition: transform 0.85s cubic-bezier(0.55, 0, 0.25, 1) 0.05s;   /* CLOSING: how long it takes to go back up, and the short wait before it starts */    
     }
 
+    .site-navbar::after {
+        --fade: 70px;
+    }
+
     .site-navbar.menu-open .menu-overlay {
         transform: translateY(0);
         transition: transform 1.5s cubic-bezier(0.7, 0, 0.2, 1) 0s;   /* OPENING: how long it takes to drop */
@@ -1350,10 +1364,11 @@ html.is-lens * {
 
 
         /* BLUE DESCRIPTIONS ON MOBILE: 16px */
+    .hero-description,
     .about-panel,
     .contact-message,
     .contact-credit {
-        font-size: 16px;
+        font-size: clamp(16px, calc(2.2vw + 8.4px), 18px);
     }
 
     /* HERO ON MOBILE: the title fills more of the width, and the description shrinks gradually with the screen */
@@ -1362,7 +1377,7 @@ html.is-lens * {
     }
 
     .hero-description {
-        font-size: clamp(14px, calc(2.2vw + 7.4px), 17px);
+        text-wrap: pretty;
     }
 
     /* .main-heading {
@@ -1472,6 +1487,10 @@ html.is-lens * {
         margin: 0 auto;
     }
 
+    .about-panels {
+        margin-top: 18px;   /* was 22px. A smaller number moves the paragraph up */
+    }
+
     .about-resume {
         margin-top: 0;
     }
@@ -1486,7 +1505,7 @@ html.is-lens * {
     }
 
     .contact-content {
-        top: 105px;   /* space above the contact contents on a phone. Raise it to lower everything more */
+        top: 90px;   /* space above the contact contents on a phone. Raise it to lower everything more */
         flex-direction: column;   /* stacked */
         align-items: flex-start;
         gap: 40px;   /* space between the blocks */
