@@ -908,8 +908,8 @@ html.is-lens .cursor-glow {
     margin-top: 70px;   /* the gap between About and Contact */
 
     width: 100%;
-height: calc(100vh - 70px);    /* 80px shorter than a full screen. Raise it for a shorter section */
-height: calc(100svh - 70px);
+height: calc(100vh - 66px);    /* 80px shorter than a full screen. Raise it for a shorter section */
+height: calc(100svh - 66px);
 
     overflow: hidden;
     isolation: isolate;
@@ -1381,7 +1381,7 @@ html.is-lens * {
 
     /* HERO ON MOBILE: the title fills more of the width, and the description shrinks gradually with the screen */
     .main-heading {
-        font-size: 23vw;
+        font-size: 25vw;
     }
 
     .hero-description {
@@ -1575,7 +1575,7 @@ html.is-lens * {
         .contact-wordmark {
         font-size: 32.7vw;
         left: calc(var(--page-padding) - 0.035em);   /* the C's curve starts a little inside its box, so this pulls the ink onto the padding line */
-        bottom: 0.05em; 
+        bottom: 0.03em; 
     }
 
     /* NO TRANSITIONS WHILE THE WINDOW IS BEING RESIZED (script.js adds this class) */
@@ -1586,6 +1586,8 @@ html.is-lens * {
 }
 
 }
+
+
 
 
 
