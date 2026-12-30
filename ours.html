@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ours | Melanie Izquierdo</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="cursor-glow" aria-hidden="true"></div>
+
+<!-- GLOBAL NAVIGATION -->
+<header class="site-navbar">
+
+    <a href="index.html" class="brand">
+        <span class="name">Melanie Izquierdo</span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="index.html#work">Work</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+    </nav>
+
+    <!-- Hamburger Menu Button -->
+    <button class="mobile-menu-toggle" aria-label="Toggle Menu">[<span class="menu-equals">=</span>]</button>
+
+</header>
+
+
+<main>
+
+    <!-- CONTEXT -->
+    <section class="case-context">
+
+        <div class="case-context-text">
+            <p class="case-context-label">Ours • Dec 2026</p>
+            <h1 class="case-context-title">Making spontaneous connection possible across time zones.</h1>
+            <p class="case-context-intro">Ours is a mobile app that helps long-distance loved ones feel present in each other's everyday life, so staying close feels effortless, not scheduled.
+                <!-- <span class="case-context-role"><b>Shaped Ours from initial research through final prototyping, owned the Availability feature, Home screen and co-led the UI.</b></span> -->
+                <span class="case-context-role"><b>Shaped product direction, owned Availability feature and Home, co-led UI.</b></span>
+            </p>
+        </div>
+
+        <figure class="case-context-picture">
+            <img src="images/ours.png" alt="Ours app cover">
+        </figure>
+
+    </section>
+
+
+    <!-- DETAILS -->
+    <dl class="case-details">
+        <div><dt>Role</dt><dd>Product Designer <br>UI Co-Lead</dd></div>
+        <div><dt>Team</dt><dd>4 Designers <br>1 Design Lead <br>1 Industry Mentor</dd></div>
+        <div><dt>Duration</dt><dd>7 weeks</dd></div>
+        <div><dt>Tools</dt><dd>Figma, Figjam, <br>Notion, Slack, <br>Airtable</dd></div>
+    </dl>
+
+
+    <!-- PAGE: the index (left) and the contents (right) -->
+    <div class="case-page">
+
+        <aside class="case-index">
+            <a class="contact-round case-back-button" href="index.html#work" aria-label="Back to work" data-no-kinetic>
+                <span class="case-back-icon" aria-hidden="true">
+                    <span class="case-back-track">
+                        <span class="case-back-arrow">&uarr;</span>
+                        <span class="case-back-arrow">&uarr;</span>
+                    </span>
+                </span>
+            </a>
+            <nav class="case-index-links">
+                <a href="#problem" class="is-active" data-no-kinetic>Problem</a>
+                <a href="#research" data-no-kinetic>Research</a>
+                <a href="#discovery" data-no-kinetic>Discovery</a>
+                <a href="#user-testing" data-no-kinetic>User Testing</a>
+                <a href="#design-decisions" data-no-kinetic>Design Decisions</a>
+                <a href="#ui-design" data-no-kinetic>UI Design</a>
+                <a href="#solution" data-no-kinetic>Solution</a>
+                <a href="#reflection" data-no-kinetic>Reflection</a>
+            </nav>
+        </aside>
+
+        <div class="case-contents">
+
+            <!-- PROBLEM -->
+            <section class="case-section" id="problem">
+                <p class="case-section-label">Problem</p>
+                <h2 class="case-section-title">Long-distance loved ones feel far apart, even when they talk every day</h2>
+                <div class="case-description">
+                    <p>Long-distance loved ones can message, call and share photos, yet still feel disconnected. Not knowing someone's schedule makes reaching out feel intrusive, so catch-ups get planned days ahead instead of happening naturally.</p>
+                </div>
+            </section>
+
+            <!-- RESEARCH -->
+            <section class="case-section" id="research">
+                <p class="case-section-label">Research</p>
+                <h2 class="case-section-title">The interactions that make people feel closest are also the hardest to coordinate</h2>
+                <div class="case-description">
+                    <p>We surveyed 57 people in long-distance relationships (27 with a partner, the rest with friends and family, nearly all aged 18 to 24) and interviewed seven. Most said video calls are the main way they feel the other person's presence, yet an even bigger share said finding a time when both are free makes staying in touch hard.</p>
+                </div>
+                <div class="case-numbers">
+                    <div class="case-number">
+                        <div class="case-number-value">57</div>
+                        <div class="case-number-label">Survey Respondents</div>
+                    </div>
+                    <div class="case-number">
+                        <div class="case-number-value">72%</div>
+                        <div class="case-number-label">Said Video Calls Are The Main Way They Feel Present</div>
+                    </div>
+                    <div class="case-number">
+                        <div class="case-number-value">79%</div>
+                        <div class="case-number-label">Said Finding A Shared Time Makes Staying In Touch Hard</div>
+                    </div>
+                </div>
+                <div class="case-picture-box is-pair">
+                    <img src="images/ours-research-1.png" alt="Survey results">
+                    <img src="images/ours-research-2.png" alt="Survey responses">
+                </div>
+            </section>
+
+            <!-- DISCOVERY -->
+            <section class="case-section" id="discovery">
+                <p class="case-section-label">Discovery</p>
+                <h2 class="case-section-title">People knew their own free time, but never whether someone else was free</h2>
+                <div class="case-description">
+                    <p>Time zones were the barrier I kept running into. In my interview, a partner texted every day but video called about once a week, because one of them was often asleep while the other was awake.</p>
+                    <p>But time zones were not the only barrier. Calls usually started with an "are you free?" text, and people held back out of respect for each other's time: one friend would call only if it was urgent, and another wanted to reach out because she was home with free time, but her friend was not. The moments people remembered most were unplanned.</p>
+                    <p>Partners felt it most. Among the 27 respondents long-distance from a partner, 19 (70%) said knowing when the other is free matters, compared with 13 of the other 30 (43%).</p>
+                    <p>The opportunity was removing the uncertainty about whether someone is free, not adding another way to communicate or schedule calls.</p>
+                </div>
+                <div class="case-numbers">
+                    <div class="case-number">
+                        <div class="case-number-value">33%</div>
+                        <div class="case-number-label">Of Respondents Named Time Zones As A Barrier</div>
+                    </div>
+                    <div class="case-number">
+                        <div class="case-number-value">70%</div>
+                        <div class="case-number-label">Of Partners Said Knowing When They're Free Matters</div>
+                    </div>
+                    <div class="case-number">
+                        <div class="case-number-value">63%</div>
+                        <div class="case-number-label">Of Partners Have Felt Lonely From The Distance</div>
+                    </div>
+                </div>
+                <div class="case-picture-box">
+                    <img src="images/ours-discovery.png" alt="Interview findings">
+                </div>
+            </section>
+
+            <!-- USER TESTING -->
+            <section class="case-section" id="user-testing">
+                <p class="case-section-label">User Testing</p>
+                <h2 class="case-section-title">All four testers understood availability without explanation, but setting it up felt like a chore</h2>
+                <div class="case-description">
+                    <p>I framed the challenge as showing availability without it feeling like a formal work schedule. We asked four friends in long-distance relationships to go through a mid-fidelity prototype and tell us their thoughts.</p>
+                    <ul>
+                        <li>All four completed the tasks and understood availability without explanation</li>
+                        <li>Three of the four said they would use it because it seemed helpful</li>
+                        <li>The fourth said setting up availability <em>felt like a chore</em> because it meant typing in a lot of information, and would not use the app since they already use other apps to stay close</li>
+                    </ul>
+                </div>
+                <div class="case-picture-box">
+                    <img src="images/ours-testing.png" alt="Availability after usability testing">
+                </div>
+            </section>
+
+            <!-- DESIGN DECISIONS -->
+            <section class="case-section" id="design-decisions">
+                <p class="case-section-label">Design Decisions</p>
+                <h2 class="case-section-title">Eight concepts narrowed to one focus: availability without the pressure</h2>
+                <div class="case-description">
+                    <h3 class="case-box-title">Finding the product's focus</h3>
+                    <p>I began with eight low-fidelity concepts, and each round of feedback narrowed them toward availability. Along the way we also cut music and games, status and mood, and Call from the navigation.</p>
+                    <ul>
+                        <li>I proposed availability status early, and it was one of two early ideas that caught our mentor's interest</li>
+                        <li>I shaped it around one question, "is now a good time?", because the moments people remembered most were unplanned</li>
+                        <li>I also pitched a planning and travel feature, but it did not shorten the distance while apart and our design lead mentor flagged that it drifted from our focus, so I set it aside.</li>
+                    </ul>
+                </div>
+                <div class="case-picture-box">
+                    <img src="images/ours-decisions.png" alt="Availability design decisions">
+                </div>
+                <div class="case-description">
+                    <h3 class="case-box-title">Narrowing the Home screen</h3>
+                    <p>My first Home screen carried every feature: a status message, music and game icons and recommendations. <em>After our mid-fidelity review, our mentor said he did not know what to focus on.</em> I cut Home down to availability, so seeing who is free became the reason to open the app.</p>
+                    <h3 class="case-box-title">One blue dot, not several colors</h3>
+                    <p>Early versions used blue and purple dots and an outlined circle for "probably unavailable." I kept one blue dot, because multiple colors could leave people unsure what each meant.</p>
+                </div>
+                <div class="case-box">
+                    <h3 class="case-box-title">Availability you offer, not owe</h3>
+                    <p>Seeing that someone is free shouldn't create an expectation to reach out. You choose which contacts or groups can see your schedule, and you can block people from seeing it. Interviews pointed the same way: one couple has no set check-in schedule because there is no obligation.</p>
+                </div>
+            </section>
+
+            <!-- UI DESIGN -->
+            <section class="case-section" id="ui-design">
+                <p class="case-section-label">UI Design</p>
+                <h2 class="case-section-title">A shared set of components and a restrained palette kept the app cohesive</h2>
+                <div class="case-description">
+                    <p>As UI co-lead, I designed the bottom navigation and its proportions and chose the color scheme. With my co-lead, I created the shared components, including everything for availability: status dots, contact rows, cards, inputs and the small circular buttons. She chose the typeface, Figtree, and I picked Google Sans Code for times, because time is central to availability.</p>
+                    <p>My first color idea was a three-color gradient for sunset, night and day across time zones. <em>Our lead felt it was too much, so we narrowed it to blue and purple accents on a near-black and near-white base.</em></p>
+                </div>
+                <div class="case-picture-box">
+                    <img src="images/ours-ui.png" alt="Ours color scheme">
+                </div>
+            </section>
+
+            <!-- SOLUTION -->
+            <section class="case-section" id="solution">
+                <p class="case-section-label">Solution</p>
+                <h2 class="case-section-title">See who's free right now, and catch the windows that rarely overlap</h2>
+                <div class="case-box">
+                    <h3 class="case-box-title">From uncertainty to spontaneous connection</h3>
+                    <ul>
+                        <li><b>Opportunity:</b> make availability visible without obligation</li>
+                        <li><b>Solution:</b> Availability shows who is free, Rare Match shows when two people overlap</li>
+                        <li><b>Intended outcome:</b> more spontaneous connection</li>
+                    </ul>
+                </div>
+                <div class="case-description">
+                    <h3 class="case-box-title">Availability on Home</h3>
+                    <p>Each contact's status dot and exact local time, with no mental math, plus what they are doing now, like "Charlie is finishing up work."</p>
+                    <h3 class="case-box-title">Silent schedule</h3>
+                    <p>Shows when someone is free without asking, and you choose which contacts or groups can see yours.</p>
+                </div>
+                <div class="case-picture-box">
+                    <img src="images/ours-solution.png" alt="Availability and Rare Match in Ours">
+                </div>
+                <div class="case-description">
+                    <h3 class="case-box-title">Where Rare Match came from</h3>
+                    <p>The schedule shows when one person is free, not when two people overlap. After usability testing, <em>our mentor asked what happens when two friends' availability overlaps, and whether that could be something exciting.</em> I designed Rare Match to turn those overlaps into spontaneous connection. Alerts are opt-in for each contact and offer video, call or share, because being free doesn't mean someone wants to talk.</p>
+                </div>
+                <div class="case-box">
+                    <h3 class="case-box-title">Audience Choice</h3>
+                    <p>Ours won, voted on by the other teams and guests. Tyler Mullins, a tech advisor at GE HealthCare and an industry judge, said: <em>"Overall, the visual design is really slick. I think it looks really good. All the interactions look like they work very well."</em></p>
+                </div>
+            </section>
+
+            <!-- REFLECTION -->
+            <section class="case-section" id="reflection">
+                <p class="case-section-label">Reflection</p>
+                <h2 class="case-section-title">Success would mean people reach out in the moment instead of scheduling ahead</h2>
+                <div class="case-description">
+                    <p>Testing validated usability, not behavior: we did not test whether people reach out more. Our mentor asked us to define a success metric for each feature, so I would measure behavior, not just usage:</p>
+                    <ul>
+                        <li><b>Spontaneous connection rate:</b> the share of conversations that start from availability without prior scheduling</li>
+                        <li><b>Rare Match conversion:</b> the share of alerts that lead to a conversation while the window is still open</li>
+                    </ul>
+                    <h3 class="case-box-title">The hardest trade-off</h3>
+                    <p>Availability is only useful when it is accurate, but asking people to keep updating their schedule adds the friction Ours was meant to remove.</p>
+                </div>
+                <div class="case-box">
+                    <h3 class="case-box-title">Next steps</h3>
+                    <ul>
+                        <li>Cut the effort of setup, starting with a tap-to-select day picker in place of the dropdown weekly schedule</li>
+                        <li>Show only people who are free, as our mentor suggested, and move someone to the top row the moment they become free, even with Rare Match off, with immediate actions on entering the app</li>
+                        <li>Test a working prototype with real long-distance pairs over several weeks</li>
+                        <li>Sync with the calendars people already use, and test what availability adds beyond them, as a judge noted</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- LAST TWO PICTURES -->
+            <div class="case-pair">
+                <div class="case-picture-box">
+                    <img src="images/ours-final-1.png" alt="Ours home screen">
+                </div>
+                <div class="case-picture-box">
+                    <img src="images/ours-final-2.png" alt="Ours availability screen">
+                </div>
+            </div>
+
+            <!-- SPECIAL THANKS -->
+            <p class="case-thanks">Special thanks to my teammates <b>Cheli Zhou</b> <i>(Shared Album, UI Co-Lead)</i>, <b>Yeshe Nordup</b> <i>(Notes)</i> and <b>Rhea Matsumoto</b> <i>(Onboarding)</i>, our design lead <b>Nathan Salas</b> and our industry mentor <b>Alex Kim</b> <i>(Product Designer at Apple)</i> for helping shape Ours.</p>
+
+            <!-- FOOTER -->
+            <footer class="case-contents-footer">
+                <a href="mailto:hello@averychen.com" class="email-button">Get in touch</a>
+            </footer>
+
+        </div>
+    </div>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

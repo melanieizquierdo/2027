@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reefresh | Melanie Izquierdo</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="cursor-glow" aria-hidden="true"></div>
+
+<!-- GLOBAL NAVIGATION -->
+<header class="site-navbar">
+
+    <a href="index.html" class="brand">
+        <span class="name">Melanie Izquierdo</span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="index.html#work">Work</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+    </nav>
+
+    <!-- Hamburger Menu Button -->
+    <button class="mobile-menu-toggle" aria-label="Toggle Menu">[<span class="menu-equals">=</span>]</button>
+
+</header>
+
+
+<main>
+
+    <!-- CONTEXT -->
+    <section class="case-context">
+
+        <div class="case-context-text">
+            <p class="case-context-label">Reefresh • 2026</p>
+            <h1 class="case-context-title">Turning a beach visit into a pollution report in less than a minute.</h1>
+            <p class="case-context-intro">Reefresh is a mobile micro-volunteering app prototype that makes reporting coastal pollution easier. Visitors can report issues at nearby beaches without identifying the responsible organization, then track proposed responses in one place.
+                <span class="case-context-role"><b>Solo project: researched, designed and tested Reefresh.</b></span>
+            </p>
+        </div>
+
+        <figure class="case-context-picture">
+            <img src="images/reefresh.png" alt="Reefresh app cover">
+        </figure>
+
+    </section>
+
+
+    <!-- DETAILS -->
+    <dl class="case-details">
+        <div><dt>Role</dt><dd>Product Designer</dd></div>
+        <div><dt>Team</dt><dd>Solo project</dd></div>
+        <div><dt>Context</dt><dd>User Research</dd></div>
+        <div><dt>Tools</dt><dd>Figma</dd></div>
+    </dl>
+
+
+    <!-- PAGE: the index (left) and the contents (right) -->
+    <div class="case-page">
+
+        <aside class="case-index">
+            <a class="contact-round case-back-button" href="index.html#work" aria-label="Back to work" data-no-kinetic>
+                <span class="case-back-icon" aria-hidden="true">
+                    <span class="case-back-track">
+                        <span class="case-back-arrow">&uarr;</span>
+                        <span class="case-back-arrow">&uarr;</span>
+                    </span>
+                </span>
+            </a>
+            <nav class="case-index-links">
+                <a href="#problem" class="is-active" data-no-kinetic>Problem</a>
+                <a href="#discovery" data-no-kinetic>Discovery</a>
+                <a href="#design-decisions" data-no-kinetic>Design Decisions</a>
+                <a href="#user-testing" data-no-kinetic>User Testing</a>
+                <a href="#ui-design" data-no-kinetic>UI Design</a>
+                <a href="#solution" data-no-kinetic>Solution</a>
+                <a href="#reflection" data-no-kinetic>Reflection</a>
+            </nav>
+        </aside>
+
+        <div class="case-contents">
+
+            <!-- PROBLEM -->
+            <section class="case-section" id="problem">
+                <p class="case-section-label">Problem</p>
+                <h2 class="case-section-title">People notice coastal pollution, but there's no easy path from noticing to taking action</h2>
+                <div class="case-description">
+                    <p>Visitors see litter on everyday trips, but reporting it means identifying the responsible organization, finding the right channel and knowing what information to give.</p>
+                    <p>Traditional volunteering asks for long commitments. Everyday beach visits could be a quick way to help.</p>
+                </div>
+            </section>
+
+            <!-- DISCOVERY -->
+            <section class="case-section" id="discovery">
+                <p class="case-section-label">Discovery</p>
+                <h2 class="case-section-title">People want to help the coast, but starting is hard and reporting a problem means knowing who to contact</h2>
+                <div class="case-description">
+                    <p>This is secondary research: without access to primary research participants, I used published studies of beach visitors, residents and coastal staff. I designed for a broad audience, from kids introduced to the app at school to older adults.</p>
+                    <h3 class="case-box-title">Willingness doesn't guarantee action</h3>
+                    <p>Over 95% of 1,100+ Europeans surveyed had seen litter on a coastal visit, yet 54% of would-be U.S. volunteers in a Gallup survey were unsure how to get involved. These come from different populations, so they are not directly comparable.</p>
+                    <h3 class="case-box-title">Reporting takes too much effort</h3>
+                    <p>Hawaii has a marine debris hotline and an online form, while Marin's FixItMarin covers only unincorporated areas, so a visitor has to know who is responsible for the spot.</p>
+                    <h3 class="case-box-title">Organizations need reports they can act on without extra work</h3>
+                    <p>Fourteen Rhode Island beach managers interviewed for a 2017 thesis named resident complaints and litter left after closing as problems, and a 2025 survey of 56 marine litter citizen science professionals listed raising the credibility of volunteer-collected data as a challenge.</p>
+                </div>
+                <div class="case-box">
+                    <h3 class="case-box-title">Design opportunity</h3>
+                    <p><b>Make reporting as easy as noticing.</b> Help visitors submit useful pollution reports without needing to know who manages the beach, and without overloading the people who receive them.</p>
+                </div>
+            </section>
+
+            <!-- DESIGN DECISIONS -->
+            <section class="case-section" id="design-decisions">
+                <p class="case-section-label">Design Decisions</p>
+                <h2 class="case-section-title">Two decisions balanced the people reporting with the people receiving reports</h2>
+                <div class="case-description">
+                    <p>Reefresh serves two sides. People reporting need an easy report, a sign it was seen and a way to check whether an issue already exists. Organizations need actionable reports in a volume staff can handle.</p>
+                    <h3 class="case-box-title">Reducing duplicate reports</h3>
+                    <ul>
+                        <li><b>Problem:</b> multiple people may report the same issue, and Chicago's inspector general found that duplicate 311 requests burden city staff</li>
+                        <li><b>Decision:</b> each place shows recent updates</li>
+                        <li><b>Rationale:</b> people can check whether an issue has already been reported or resolved before sending another</li>
+                        <li><b>Validation:</b> this is a design hypothesis, and I have not tested whether it reduces duplicates</li>
+                    </ul>
+                    <h3 class="case-box-title">Balancing responsiveness with staff capacity</h3>
+                    <ul>
+                        <li><b>Problem:</b> reporters should not be left wondering whether a report was seen, but staff could receive far more messages than they can handle</li>
+                        <li><b>Decision:</b> the people in charge are expected to respond, but replies are not open-ended</li>
+                        <li><b>Rationale:</b> reporters get feedback without lengthy conversations</li>
+                        <li><b>Validation:</b> the response is proposed, not yet tested with organizations</li>
+                    </ul>
+                </div>
+                <div class="case-picture-box">
+                    <img src="images/reefresh-decisions.png" alt="Reefresh recent updates for a place">
+                </div>
+            </section>
+
+            <!-- USER TESTING -->
+            <section class="case-section" id="user-testing">
+                <p class="case-section-label">User Testing</p>
+                <h2 class="case-section-title">Two rounds of testing made the reporting experience clearer, and three returning testers noticed the difference</h2>
+                <div class="case-description">
+                    <p>I tested in two rounds of five design-savvy, tech-literate Gen Z testers. They signed up or logged in, created a report and navigated their messages.</p>
+                </div>
+                <div class="case-numbers">
+                    <div class="case-number">
+                        <div class="case-number-value">2</div>
+                        <div class="case-number-label">Rounds Of Usability Testing</div>
+                    </div>
+                    <div class="case-number">
+                        <div class="case-number-value">7</div>
+                        <div class="case-number-label">Different Testers Across Both Rounds</div>
+                    </div>
+                    <div class="case-number">
+                        <div class="case-number-value">&lt;1 min</div>
+                        <div class="case-number-label">To Create A Report In Testing</div>
+                    </div>
+                </div>
+                <div class="case-picture-box">
+                    <img src="images/reefresh-testing.png" alt="Reefresh homepage after usability testing">
+                </div>
+                <div class="case-description">
+                    <h3 class="case-box-title">What I learned in Round 1</h3>
+                    <ul>
+                        <li>Testers had questions about what the app was for on the homepage, and one found "Let's get started" confusing</li>
+                        <li>Buttons did not always look like buttons</li>
+                        <li>Testers did not know they could drag to delete a message</li>
+                    </ul>
+                    <h3 class="case-box-title">What I changed</h3>
+                    <p>I redesigned the homepage to be more minimal and self-explanatory, added a tutorial for new users and made deleting a message smoother.</p>
+                    <h3 class="case-box-title">What improved in Round 2, and what remained</h3>
+                    <p>Three of the five testers came back from Round 1, so the rounds are not independent samples. All three noticed an improvement, from easier navigation to less confusion.</p>
+                    <ul>
+                        <li>The drag effects surprised testers in a good way and made it feel like a real app</li>
+                        <li>Some steps could still use explaining, and one tester wanted the buttons that move to the next page adjusted</li>
+                    </ul>
+                </div>
+                <div class="case-box">
+                    <h3 class="case-box-title">Buttons that did not look like buttons</h3>
+                    <p>Round 1: <em>"…buttons don't clearly appear as such. Perhaps create a consistent look with the buttons and make it like the inbox and settings one."</em></p>
+                    <p>Round 2, same tester: <em>"Action buttons are noticeable and stand out as such."</em></p>
+                </div>
+            </section>
+
+            <!-- UI DESIGN -->
+            <section class="case-section" id="ui-design">
+                <p class="case-section-label">UI Design</p>
+                <h2 class="case-section-title">A dark interface with a green and blue gradient made Reefresh feel distinct</h2>
+                <div class="case-description">
+                    <p>I used a dark interface with green and blue gradients inspired by land and sea, and a coral polyp logo that references the animals that build reefs. The neon green #C7ED4B and light gray #EFEFEF contrast against the #111111 background at 14:1 and 16:1, above the 7:1 WCAG AAA level for text.</p>
+                </div>
+                <div class="case-picture-box">
+                    <img src="images/reefresh-ui.png" alt="Reefresh design system">
+                </div>
+            </section>
+
+            <!-- SOLUTION -->
+            <section class="case-section" id="solution">
+                <p class="case-section-label">Solution</p>
+                <h2 class="case-section-title">Report a problem at a nearby beach, then view responses in an inbox</h2>
+                <div class="case-description">
+                    <h3 class="case-box-title">Discover nearby beaches</h3>
+                    <p>Nearby beaches appear on the homepage automatically, with recent updates so visitors can see existing reports.</p>
+                    <h3 class="case-box-title">Report pollution</h3>
+                    <p>Tapping the heart next to a beach sets the location. People then describe the pollution and send it without identifying the responsible organization.</p>
+                    <h3 class="case-box-title">Track reports and responses</h3>
+                    <p>An inbox shows how organizations could respond to submitted reports, and messages can be deleted with a drag. Routing and responses are proposed, not live integrations with real organizations.</p>
+                    <p>I referenced San Diego's Get It Done to explore how reports could be routed to the right departments. Its updates stop once a report is referred out, which is why report status is high on my next steps.</p>
+                </div>
+                <div class="case-picture-box">
+                    <img src="images/reefresh-solution.png" alt="Reefresh report and inbox screens">
+                </div>
+            </section>
+
+            <!-- REFLECTION -->
+            <section class="case-section" id="reflection">
+                <p class="case-section-label">Reflection</p>
+                <h2 class="case-section-title">Making reporting easy is only half the problem</h2>
+                <div class="case-description">
+                    <p>Testers completed a report in under a minute during usability testing, but that shows task completion, not whether reports are useful, reach the right organizations, lead to action or bring people back. Testing covered only whether people could sign up, send a report and read their messages. I cannot yet say whether organizations can act on reports or whether Reefresh leads to cleaner beaches. Designing Reefresh taught me that a civic reporting product must close the loop between the person reporting and the organization responsible for acting, and that loop is what I need to validate next.</p>
+                </div>
+                <div class="case-box">
+                    <h3 class="case-box-title">Next steps</h3>
+                    <ul>
+                        <li>Test with beach organizations to see whether reports reach the right people and can be acted on</li>
+                        <li>Let people attach a photo to a report</li>
+                        <li>Show the status of reports people have sent, which one tester suggested</li>
+                        <li>Test with regular beach visitors, older adults and younger users, beyond Gen Z</li>
+                        <li>Measure whether people come back and whether organizations can act on their reports</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- LAST TWO PICTURES -->
+            <div class="case-pair">
+                <div class="case-picture-box">
+                    <img src="images/reefresh-final-1.png" alt="Reefresh onboarding screen">
+                </div>
+                <div class="case-picture-box">
+                    <img src="images/reefresh-final-2.png" alt="Reefresh home screen">
+                </div>
+            </div>
+
+            <!-- FOOTER -->
+            <footer class="case-contents-footer">
+                <a href="mailto:hello@averychen.com" class="email-button">Get in touch</a>
+            </footer>
+
+        </div>
+    </div>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

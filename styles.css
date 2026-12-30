@@ -1,0 +1,2036 @@
+/* ==========================================================================
+   VARIABLES, RESET AND BASE
+   ========================================================================== */
+
+:root {
+    --page-padding: 3vw;   /* left/right content edge for the whole site (nav edge to nav edge). vw, not %, so it's the same inside the scrolling panels */
+    --hero-scale: .57;     /* hero title size: 1 = full size, lower = smaller */
+    --nav-size: 15px;      /* text size of the nav links and the bottom-left location text (13px on mobile) */
+    --side-width: clamp(220px, 16.6vw, 280px);   /* width shared by the nav links and the clock/links block in Contact, so WORK lines up with the clock */
+
+    /* --bg-base: #101116; */
+    /* --bg-base: #121317; */
+    --bg-base: #141414;
+    /* --bg-base: #131419; */
+
+    --btn-text: 17px;   /* text size of all the blue buttons */
+    --btn-h: 44px;      /* height of all the blue buttons, and the size of the round LinkedIn button */
+    --btn-pad: 22px;    /* space at the sides of the button text */
+    --btn-gap: clamp(29px, 2.2vw, 34px);   /* space above every blue button */
+
+    /* --hero-cream: #d6d4c9; */
+    /* --hero-cream: #dcdbd4; */
+    --hero-cream: #e5e4e1;
+    --hero-muted: #bcbbb6;   /* the gray: labels, tabs, dates, tags and app names */
+    --hero-soft: #cdcbcb;    /* the soft grey: the case study intro and the details (Figma, FigJam, 7 weeks...) */
+    /* --hero-blue: #97b1c0;    the blue: descriptions and buttons */
+        --hero-blue: #9eb9c8;         /* the blue: descriptions and buttons */
+        /* --hero-blue: #9ba6cd;    the blue: descriptions and buttons */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: auto;
+}
+
+body {
+    background: var(--bg-base);
+    color: var(--hero-cream);
+    font-family: 'IBM Plex Mono', monospace;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+section {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* ==========================================================================
+   CURSOR: A FLAT ROUND MAGNIFYING LENS THAT TRAILS THE POINTER
+   The lag comes from the spring in script.js, and your normal pointer stays
+   ========================================================================== */
+
+.cursor-glow {
+    --lens-size: 40px;   /* lens diameter. If you change it, change LENS_RADIUS in script.js to half of it */
+    --lens-zoom: 2;      /* magnification: 2 is clear, 3 is strong */
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    z-index: 2000;   /* above everything, including the nav */
+    pointer-events: none;
+
+    transform: translate3d(var(--glow-x, -500px), var(--glow-y, -500px), 0);
+    transition: opacity 0.15s ease;   /* the fade back in, after it has cleared the links */
+}
+
+/* script.js adds this class while any part of the lens is near a link or button */
+.cursor-glow.is-over-link {
+    opacity: 0;
+    transition: none;   /* hides instantly, so it can't slide over a link while fading out */
+}
+
+/* THE ROUND WINDOW THAT HOLDS THE ENLARGED COPY OF THE PAGE */
+.cursor-lens {
+    position: absolute;
+    top: calc(var(--lens-size) / -2);    /* centered on the pointer */
+    left: calc(var(--lens-size) / -2);
+    width: var(--lens-size);
+    height: var(--lens-size);
+    overflow: hidden;
+    border-radius: 50%;
+    clip-path: circle(50%);
+    background: var(--bg-base);   /* shows for a moment while the copy loads */
+}
+
+/* THE COPY OF THE PAGE: ENLARGED AROUND THE LENS CENTER */
+.cursor-lens-frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border: 0;
+    transform-origin: 0 0;
+    transform:
+        translate(
+            calc(var(--lens-size) / 2 - var(--glow-x, -500px) * var(--lens-zoom)),
+            calc(var(--lens-size) / 2 - var(--glow-y, -500px) * var(--lens-zoom))
+        )
+        scale(var(--lens-zoom));
+    pointer-events: none;
+}
+
+/* INSIDE THE LENS, THE COPY OF THE PAGE HAS NO CURSOR OF ITS OWN */
+html.is-lens .cursor-glow {
+    display: none;
+}
+
+
+/* ==========================================================================
+   GLOBAL NAVIGATION
+   ========================================================================== */
+
+.site-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px var(--page-padding);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    pointer-events: none;
+    font-weight: 400;
+    font-size: var(--nav-size);
+    text-transform: uppercase;
+}
+
+/* Blurred dark veil behind the navbar */
+.site-navbar::after {
+    content: "";
+    position: absolute;
+
+    /* Extend above the navbar to prevent a sharp top edge */
+    top: -60px;
+    left: -30px;
+    width: calc(100% + 60px);
+
+    /* Controls the gradient length below the navbar */
+    height: calc(100% + 120px);
+
+    z-index: -1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        to bottom,
+        var(--bg-base) 0%,
+        var(--bg-base) 60%, /* fully dark area */
+        var(--bg-base) 68%,
+        color-mix(in srgb, var(--bg-base) 97%, transparent) 74%,
+        color-mix(in srgb, var(--bg-base) 88%, transparent) 82%,
+        color-mix(in srgb, var(--bg-base) 65%, transparent) 90%,
+        color-mix(in srgb, var(--bg-base) 30%, transparent) 96%,
+        transparent 100%
+    );
+
+    /* Softens the transition into the page content */
+    filter: blur(20px);
+}
+
+.nav-links,
+.brand {
+    position: relative;
+    z-index: 1;
+}
+
+.nav-links {
+    display: flex;
+    justify-content: space-between;   /* WORK at the left of the block, CONTACT at the right edge, ABOUT between them */
+    gap: 20px;                        /* the least space allowed between links */
+    width: var(--side-width);
+}
+
+.nav-links a {
+    color: var(--hero-cream);
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+    pointer-events: auto;
+}
+
+/* PROGRESS: script.js sets --p (0 to 1) on each link, and the letters fill with blue one after another */
+.nav-links a .kinetic-char {
+    color: color-mix(
+        in srgb,
+        var(--hero-blue) calc(clamp(0, var(--p, 0) * var(--total-chars) - var(--char-index), 1) * 100%),
+        var(--hero-cream)
+    );
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--hero-cream);
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+/* the commented-out title never animates, and only the name does */
+.brand .title,
+.brand .title * {
+    animation: none !important;
+    transform: none !important;
+    transition: none !important;
+}
+
+.brand .name {
+    display: inline-block;
+}
+
+.brand .name:hover .kinetic-char,
+.brand .name:focus-visible .kinetic-char {
+    transition-delay: calc(var(--char-index) * 0.025s);
+}
+
+.mobile-menu-toggle {
+    display: none;
+    padding: 0;
+    background: none;
+    border: none;
+    color: var(--hero-cream);
+    font: 400 20px / 1 'IBM Plex Mono', monospace;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.mobile-menu-toggle:hover {
+    opacity: 0.5;
+}
+
+.mobile-menu-toggle {
+    animation: enter-cine 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s backwards;   /* hamburger: same timing as the nav links */
+}
+
+.menu-equals {
+    display: inline-block;
+    transform: scaleX(1.3);
+}
+
+/* only used by the mobile menu: hidden on desktop, so it doesn't sit in the nav and push the name toward the center */
+.menu-overlay {
+    display: none;
+}
+
+
+/* ==========================================================================
+   SHARED HOME + WORK HORIZONTAL SCROLL
+   Desktop is the default. script.js sets the section height (the scroll
+   distance) and slides only the work cards sideways. The home content stays
+   in place and fades out. Mobile overrides are in the mobile section at the
+   bottom of this file.
+   ========================================================================== */
+
+.experience-section {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+}
+
+.experience-sticky {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    overflow: clip;   /* clip can't be scrolled sideways by anchor links or focus. Older browsers ignore this line and use hidden */
+}
+
+.experience-track {
+    display: flex;
+    align-items: stretch;
+    width: max-content;
+    height: 100%;
+}
+
+
+/* ==========================================================================
+   HOME SECTION
+   Only as wide as its content (the title)
+   ========================================================================== */
+
+.home-section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    flex: 0 0 auto;
+    width: max-content;
+    min-width: 0;
+    height: 100%;
+    padding: 65px 10vw 45px var(--page-padding);   /* the right padding is the space before the work cards: raise it for more space, lower it for less */
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.hero-container {
+    position: relative;
+    z-index: 2;
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding-bottom: 15px;
+
+    /* -25px on tall screens, 0 on short ones (under 800px tall) */
+    transform: translateY(calc(clamp(-25px, calc(800px - 100svh), 0px) + 5px));   /* +30px moves it down. Raise the 30px to go lower */
+}
+
+.hero-content {
+    max-width: 100%;   /* content never goes wider than the nav edges */
+    width: 100%;
+    opacity: 0;
+    transform: translateY(15px);
+    translate: var(--hero-shift, 0px) 0;   /* set by JS so the letters, not the boxes, hit the padding edges */
+
+    /* one column as wide as the title; the description lines up under it */
+    display: grid;
+    grid-template-columns: max-content;
+    justify-content: start;
+}
+
+/* HERO TITLE */
+.main-heading {
+    font: 400 calc(clamp(68px, 21vw, 245px) * var(--hero-scale) + 5px) / 0.77 'UnifrakturMaguntia', cursive;
+    text-transform: lowercase;
+    letter-spacing: -0.03em;
+    color: var(--hero-cream);
+    white-space: nowrap;
+}
+
+.hero-description {
+    font: 400 clamp(17px, calc(1.6vw + 2.3px), 21px) / 1.5 'Inter', sans-serif;  /* 1st number = smallest size, 2nd = grows with the screen, 3rd = largest size */
+    letter-spacing: -0.1px;
+    word-spacing: -1.1px;
+    color: var(--hero-blue);
+
+    width: 0;
+    min-width: 100%;   /* same width as the title, at every screen size */
+
+    margin-top: clamp(35px, 2.5vw, 40px);
+    text-wrap: balance;
+}
+
+.hero-description-extra {
+    display: block;   /* always starts on its own line, under the description */
+    margin-top: 14px;
+    opacity: 65%;
+}
+
+.hero-content .email-button {
+    margin-top: var(--btn-gap);   /* space between the description and the home button */
+}
+
+
+/* ==========================================
+   THE BLUE BUTTONS: ONE SIZE AND LOOK FOR ALL OF THEM
+   .email-button   the home "Get in touch" and the email in Contact
+   .resume-button  "Download resume" in About
+   .contact-round  the round LinkedIn button
+   The size comes from --btn-text, --btn-h and --btn-pad in :root
+   ========================================== */
+
+.email-button,
+.resume-button,
+.contact-round {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: fit-content;
+    height: var(--btn-h);
+    padding: 0 var(--btn-pad);
+
+    background: var(--hero-blue);
+    color: var(--bg-base) !important;
+
+    font: 600 var(--btn-text) / normal 'Inter', sans-serif;
+    text-align: center;
+    white-space: nowrap;
+    text-decoration: none;
+
+    border: none;
+    border-radius: 999px;
+
+    transition: background 0.3s ease;
+}
+
+.resume-button {
+    margin-top: calc(var(--btn-gap) - clamp(32px, 5vh, 56px));   /* the column already adds its own gap, so this makes the total equal --btn-gap */
+}
+
+.contact-round {
+    width: var(--btn-h);   /* the same as the height, so it's a perfect circle */
+    padding: 0;
+}
+
+.email-button:hover,
+.resume-button:hover,
+.contact-round:hover {
+    background: var(--hero-cream);
+}
+
+/* KINETIC TEXT ALIGNMENT INSIDE THE BUTTONS */
+:is(.email-button, .resume-button) .kinetic-fragment {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+:is(.email-button, .resume-button) .kinetic-original,
+:is(.email-button, .resume-button) .kinetic-duplicate {
+    display: block;
+    text-align: center;
+}
+
+:is(.email-button, .resume-button) .kinetic-duplicate {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+
+/* ==========================================
+   HERO BOTTOM-LEFT LOCATION (same size as the nav links)
+   ========================================== */
+
+.hero-location {
+    position: absolute;
+    bottom: 25px;
+    left: var(--page-padding);
+    z-index: 3;
+
+    display: flex;
+    flex-direction: column;   /* the link on top of the coordinates */
+    align-items: flex-start;
+    gap: 4px;                 /* space between the two lines */
+
+    font: 400 var(--nav-size) / 1.2 'IBM Plex Mono', monospace;
+    color: var(--hero-cream);
+}
+
+.hero-location a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* HERO FOOTER (hidden: its HTML is commented out)
+.hero-footer { position: relative; z-index: 2; display: flex; justify-content: flex-start; width: 100%; padding-left: 45%; transform: translateY(-90px); }
+.meta-info { display: flex; flex-direction: column; text-align: left; transform: rotate(-3deg); transform-origin: left center; filter: blur(0.35px); }
+.meta-info p { font: 500 10px / 10.8px 'IBM Plex Mono', monospace; letter-spacing: -0.3px; color: #454650; }
+@media (max-width: 760px) { .hero-footer { padding-left: 50%; } .meta-info p { font-size: 8px; line-height: 10px; } }
+*/
+
+
+/* ==========================================
+   HOME: EXPLORATION INVITATION (hidden for now)
+   ========================================== */
+
+.hero-invitation {
+    position: absolute;
+    right: var(--page-padding);
+    bottom: 65px;
+    z-index: 3;
+
+    width: min(390px, 38vw);
+
+    /* display: flex; */
+    display: none;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+}
+
+.invitation-text {
+    margin-bottom: 17px;
+    font: italic 400 clamp(20px, 1.8vw, 25px) / 1.12 'Instrument Serif', serif;
+    color: var(--hero-muted);
+}
+
+.invitation-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 7px;
+
+    font: 500 10px 'IBM Plex Mono', monospace;
+    letter-spacing: 0.8px;
+    color: var(--hero-cream);
+    text-decoration: none;
+}
+
+
+/* ==========================================
+   CINEMATIC VIDEO REVEAL
+   ========================================== */
+
+.hero-background-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.85) saturate(0.9);
+}
+
+.hero-video-reveal {
+    --reveal-mask: radial-gradient(
+        circle,
+        #000 0%,
+        #000 45%,
+        rgba(0, 0, 0, 0.9) 55%,
+        rgba(0, 0, 0, 0.5) 70%,
+        transparent 100%
+    );
+
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+
+    -webkit-mask-image: var(--reveal-mask);
+    mask-image: var(--reveal-mask);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: 100% 100%;
+    mask-position: 100% 100%;
+    -webkit-mask-size: 0 0;
+    mask-size: 0 0;
+
+    transition:
+        opacity 0.8s ease,
+        -webkit-mask-size 3s cubic-bezier(0.16, 1, 0.3, 1),
+        mask-size 3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.home-section.video-active .hero-video-reveal {
+    opacity: 1;
+    -webkit-mask-size: 250vmax 250vmax;
+    mask-size: 250vmax 250vmax;
+}
+
+
+/* ==========================================================================
+   WORK SECTION: HORIZONTAL SCROLL
+   The cards sit in a row inside .experience-track, next to the home section.
+   script.js slides the row sideways while you scroll down
+   ========================================================================== */
+
+.work-section {
+    position: relative;
+    flex: 0 0 auto;
+    width: max-content;
+    height: 100%;
+    min-width: 0;
+    overflow: visible;
+}
+
+/* THE ROW OF CARDS */
+.work-grid {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(20px, 2.4vw, 40px);   /* space between cards */
+    width: max-content;
+    padding: 0 var(--page-padding);
+    margin-top: var(--work-top, 0px);   /* set by script.js: lines the top of the images up with the hero title */
+    will-change: transform;
+}
+
+/* CARD WIDTH: up to 600px on a normal desktop. On smaller windows it shrinks a little, but never below 470px, so the row gets cropped on the right instead */
+.work-card {
+    flex: 0 0 clamp(470px, min(50vw, calc((100svh - 220px) * 1.6)), 600px);
+    display: flex;
+    flex-direction: column;
+
+    color: inherit;
+    text-decoration: none;
+
+    opacity: 0.55;                   /* resting opacity, the same as the "other cards" when one is hovered */
+    transition: opacity 0.4s ease;  /* how fast it brightens when you start scrolling */
+}
+
+/* once you start scrolling, the cards go to full opacity */
+.work-section.is-scrolled .work-card {
+    opacity: 1;
+}
+
+.work-image {
+    aspect-ratio: 16 / 10;
+    border-radius: clamp(8px, 0.9vw, 14px);
+    overflow: hidden;
+    background: #181a21;   /* shows briefly while the image loads */
+}
+
+.work-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* APP NAME ON THE LEFT, TAG PILLS ON THE RIGHT */
+.work-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    margin-top: 18px;   /* space between the image and the app name, tags and title: raise it to move them lower */
+}
+
+.work-app {
+    font: clamp(13px, 1.05vw, 14px) 'IBM Plex Mono', monospace;   /* app name size */
+    letter-spacing: 0.2px;
+    color: var(--hero-muted);
+}
+
+.work-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.work-tag {
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+
+    font: clamp(11px, 0.8vw, 12px) 'IBM Plex Mono', monospace;
+    letter-spacing: 0.2px;
+    color: var(--hero-muted);
+    white-space: nowrap;
+}
+
+/* TITLE: THE OUTCOME LINE */
+.work-title {
+    max-width: 22em;
+    margin-top: 8px; /* space between app name to title: raise it to move them lower */
+
+    font: 450 clamp(18px, calc(1.35vw + 3px), 20px) / 1.3 'Inter', sans-serif;
+    letter-spacing: -0.01em;
+    color: var(--hero-cream);
+    text-wrap: balance;
+}
+
+/* HOVER: THE HOVERED CARD IS FULLY BRIGHT AND ITS IMAGE ZOOMS, THE OTHER CARDS FADE */
+@media (hover: hover) {
+    .work-card:hover {
+        opacity: 1;
+    }
+
+    .work-card:hover .work-image img {
+        transform: scale(1.06);
+    }
+
+    .work-grid:has(.work-card:hover) .work-card:not(:hover) {
+        opacity: 0.45;
+    }
+}
+
+
+/* ==========================================================================
+   ABOUT SECTION
+   Left: statement, then a portrait with the tabs and description beside it.
+   Right: experience, education and awards.
+   ========================================================================== */
+
+.about-section {
+    margin-top: -110px;   /* the same as the top padding, so the statement comes into view the moment the works start lifting off */
+    padding: 110px var(--page-padding) 20px;   /* the top padding clears the nav */
+
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    column-gap: clamp(40px, 6vw, 110px);
+}
+
+/* LEFT COLUMN */
+
+.about-main {
+    --statement-size: clamp(34px, 3vw, 47px);   /* statement size. The portrait, tabs and description are based on its width */
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* THE STATEMENT: script.js brightens it word by word as you scroll */
+.about-statement {
+    max-width: calc(var(--statement-size) * 24);   /* the width everything under it copies */
+    font: 500 var(--statement-size) / 1.15 'Inter', sans-serif;
+    letter-spacing: -0.03em;
+    word-spacing: -0.06em; 
+    color: var(--hero-cream);
+}
+
+.about-statement span {
+    transition: opacity 0.15s linear;
+}
+
+/* PORTRAIT ON THE LEFT, TABS AND DESCRIPTION ON THE RIGHT */
+.about-notes {
+    max-width: calc(var(--statement-size) * 24);   /* as wide as the statement */
+    margin-top: calc(clamp(32px, 6vh, 48px) + 20px);   /* space between the statement and the portrait */
+
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: clamp(24px, 3.6vw, 56px);   /* space between the portrait and the tabs */
+    align-items: start;
+}
+
+/* desktop only: portrait and tabs a little to the right, with a bigger gap between them */
+@media (min-width: 761px) {
+    .about-notes {
+        translate: clamp(4px, 0.6vw, 10px) 0;
+        column-gap: clamp(34px, 4.6vw, 72px);
+    }
+}
+
+.about-photo {
+    width: clamp(180px, 20.7vw, 308px);
+    aspect-ratio: 5 / 4;
+    border-radius: clamp(8px, 0.9vw, 14px);
+    overflow: hidden;
+    background: #181a21;
+}
+
+/* desktop only: as the window gets smaller, the portrait gets taller relative to its width */
+@media (min-width: 761px) {
+    .about-photo {
+        aspect-ratio: auto;
+        height: clamp(215px, 17vw, 246px);
+    }
+}
+
+.about-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* THE TWO TABS: PROFESSIONAL AND BACKGROUND */
+.about-tabs {
+    min-width: 0;
+}
+
+.about-tablist {
+    display: flex;
+    gap: 6px;
+}
+
+.about-tab {
+    padding: 7px 16px;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
+
+    font: clamp(12px, 0.95vw, 14px) 'IBM Plex Mono', monospace;   /* tab size */
+    letter-spacing: 0.2px;
+    color: var(--hero-muted);
+
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.about-tab:hover {
+    color: var(--hero-cream);
+}
+
+.about-tab.is-active {
+    background: rgba(255, 255, 255, 0.08);   /* the highlighted pill */
+    color: var(--hero-cream);
+}
+
+/* THE TWO DESCRIPTIONS SIT ON TOP OF EACH OTHER, SO THE HEIGHT NEVER JUMPS WHEN YOU SWITCH */
+.about-panels {
+    display: grid;
+    max-width: 32em;
+    margin-top: 22px;
+}
+
+@media (min-width: 761px) { .about-panels { margin-top: 25px; } }
+
+.about-panel {
+    grid-area: 1 / 1;
+
+    font: clamp(16px, 1.3vw, 26px) / 1.4 'Inter', sans-serif;   /* description size: the same as the hero description */
+    letter-spacing: -0.1px;
+    word-spacing: -1px;
+    color: var(--hero-blue);
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+    max-width: 95%;
+    text-wrap: balance;
+}
+
+.about-panel.is-active {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.4s ease, visibility 0s;
+}
+
+/* ABOUT COLLAGE: ONE STACK OF PICTURES PER TAB (hidden, because its HTML is commented out)
+   To bring it back, remove the comment markers around this block and around .about-gallery in the HTML, and add the stack script to script.js
+.about-gallery { display: grid; max-width: 32em; margin-top: clamp(20px, 5vh, 38px); padding: 6px 0 34px; }
+.about-photos { grid-area: 1 / 1; justify-self: center; position: relative; width: calc(100% - 64px); aspect-ratio: 16 / 9; opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0s linear 0.4s; }
+.about-photos.is-active { opacity: 1; visibility: visible; transition: opacity 0.4s ease, visibility 0s; }
+.about-photos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: clamp(8px, 0.9vw, 14px); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.7), 0 3px 10px rgba(0, 0, 0, 0.55); background: #181a21; opacity: 0; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease; }
+.about-photos img[data-pos="0"] { opacity: 1; z-index: 3; transform: translate(-6px, 6px) rotate(-1.5deg); cursor: pointer; }
+.about-photos img[data-pos="1"] { opacity: 1; z-index: 2; transform: translate(16px, 10px) rotate(3deg); }
+.about-photos img[data-pos="2"] { opacity: 1; z-index: 1; transform: translate(-22px, 24px) rotate(-2.2deg); }
+.about-photos img[data-pos="0"].is-leaving { transform: translate(4px, 0) rotate(-0.4deg); }
+*/
+
+
+/* RIGHT COLUMN: EXPERIENCE, EDUCATION AND AWARDS */
+
+.about-resume {
+    margin-top: clamp(2px, 0.4vw, 5px);   /* lowers the whole column a little */
+
+    display: flex;
+    flex-direction: column;
+    gap: clamp(32px, 5vh, 56px);   /* space between Experience, Education and Awards */
+}
+
+.about-group h3 {
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+
+    font: 400 clamp(12px, 0.9vw, 14px) 'IBM Plex Mono', monospace;   /* label size */
+    letter-spacing: 0.2px;
+    color: var(--hero-muted);
+}
+
+.about-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 16px;
+    padding-top: 15px;
+    transition: opacity 0.4s ease;
+}
+
+.about-entry-title,
+.about-entry-role {
+    display: block;
+    font-family: 'Inter', sans-serif;
+}
+
+.about-entry-title {
+    font-size: clamp(16px, 1.3vw, 20px);   /* company size */
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--hero-cream);
+}
+
+.about-entry-role {
+    margin-top: 3px;
+    font-size: clamp(14px, 1.05vw, 16px);   /* role size */
+    color: var(--hero-blue);
+}
+
+.about-entry-date {
+    font: clamp(12px, 0.9vw, 14px) 'IBM Plex Mono', monospace;   /* date size */
+    color: var(--hero-muted);
+    white-space: nowrap;
+}
+
+/* HOVER: THE OTHER ENTRIES FADE */
+@media (hover: hover) {
+    .about-resume:has(.about-entry:hover) .about-entry:not(:hover) {
+        opacity: 0.45;
+    }
+}
+
+
+/* ==========================================================================
+   CONTACT SECTION
+   Top left: message, buttons and credit. Top right: clock and links.
+   Bottom: the big Connect wordmark.
+   ========================================================================== */
+
+.contact-section {
+    margin-top: 65px;   /* the gap between About and Contact */
+
+    width: 100%;
+height: calc(100vh - 40px);    /* 80px shorter than a full screen. Raise it for a shorter section */
+height: calc(100svh - 40px);
+
+    overflow: hidden;
+    isolation: isolate;
+
+    padding: 55px var(--page-padding) 0;
+}
+
+.contact-content {
+    position: absolute;
+    top: clamp(84px, 14vh, 145px);   /* space above the content. The wordmark needs the bottom of the screen */
+    left: var(--page-padding);
+    right: var(--page-padding);
+    z-index: 2;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+}
+
+/* LEFT: MESSAGE, BUTTONS, CREDIT */
+.contact-main {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.contact-message,
+.contact-credit {
+    font: 400 clamp(18px, 1.3vw, 26px) / 1.5 'Inter', sans-serif;   /* 1st number = smallest size, 2nd = grows with the screen, 3rd = largest size */
+    letter-spacing: -0.1px;
+    word-spacing: -1.1px;
+    color: var(--hero-blue);
+}
+
+.contact-credit {
+    opacity: 0.65;   /* the same blue, dimmer */
+}
+
+/* THE EMAIL BUTTON AND THE ROUND LINKEDIN BUTTON (their look is in THE BLUE BUTTONS section above) */
+.contact-actions {
+    margin: var(--btn-gap) 0 clamp(16px, 1.6vw, 24px);   /* space above and below the buttons */
+    display: flex;
+    align-items: center;
+    gap: 10px;   /* space between the two buttons */
+}
+
+/* THE LINKEDIN ICON: it rolls up and out, and a second copy rolls in, like your link hover */
+.contact-round-icon {
+    display: block;
+    width: clamp(18px, 1.5vw, 22px);   /* icon size */
+    height: clamp(18px, 1.5vw, 22px);
+    overflow: hidden;
+}
+
+.contact-round-icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.contact-round:hover .contact-round-icon svg {
+    transform: translateY(-100%);
+}
+
+/* RIGHT: CLOCK, THEN THE TWO COLUMNS OF LINKS, ALL LEFT-ALIGNED IN ONE BLOCK AT THE RIGHT EDGE */
+.contact-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: var(--side-width);   /* the same width as the nav links, so their left edges line up */
+}
+
+.contact-clock {
+    font: clamp(12px, 0.9vw, 14px) / 1.4 'IBM Plex Mono', monospace;
+    text-transform: uppercase;
+    color: var(--hero-cream);
+}
+
+.contact-clock span {
+    display: block;
+}
+
+.contact-columns {
+    width: 100%;
+    margin-top: clamp(26px, 2.6vw, 38px);   /* space between the clock and the links */
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: space-between;   /* Social at the left of the block, Additional at the right edge */
+    column-gap: 20px;                 /* the least space allowed between the two columns */
+}
+
+.contact-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.contact-col-label {
+    margin-bottom: 4px;
+    font: clamp(12px, 0.9vw, 14px) 'IBM Plex Mono', monospace;
+    color: var(--hero-muted);
+}
+
+.contact-col a,
+.contact-soon {
+    font: clamp(12px, 0.9vw, 14px) 'IBM Plex Mono', monospace;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--hero-cream);
+}
+
+.contact-col a {
+    transition: opacity 0.4s ease;
+}
+
+.contact-soon {
+    cursor: default;   /* not a link yet. When it's ready, make it an <a> like the others */
+}
+
+/* HOVER: THE OTHER LINKS IN THE COLUMN FADE */
+@media (hover: hover) {
+    .contact-col:has(a:hover) a:not(:hover) {
+        opacity: 0.45;
+    }
+}
+
+
+/* ==========================================================================
+   OVERSIZED CONNECT WORDMARK
+   EDGE TO EDGE BETWEEN THE NAV'S SIDE PADDING (--page-padding)
+   FONT-SIZE AND OFFSET ARE FITTED BY JS (fitContactWordmark)
+   ========================================================================== */
+
+.contact-wordmark {
+    position: absolute;
+    left: var(--page-padding);
+    bottom: -0.105em;
+
+    text-align: left;
+    white-space: nowrap;
+
+    font-family: 'UnifrakturMaguntia', cursive;
+    font-size: clamp(90px, 32.8vw, 480px); /* fallback until the script runs */
+    line-height: 0.85;
+    font-weight: 400;
+    letter-spacing: -0.055em;
+    
+    color: var(--hero-cream);
+
+    pointer-events: none;
+    user-select: none;
+}
+
+/* the script adds is-hidden right away, then swaps it for is-in when Contact scrolls into view */
+.contact-wordmark.is-hidden {
+    opacity: 0;
+}
+
+.contact-wordmark.is-in {
+    animation: enter-cine 2.2s cubic-bezier(0.16, 1, 0.3, 1) backwards;   /* the same cinematic fade-up as the rest of the site */
+}
+
+/* ==========================================================================
+   GLOBAL KINETIC TYPOGRAPHY: SEQUENTIAL LETTER ROLL
+   ========================================================================== */
+
+.kinetic-link {
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.kinetic-fragment {
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+    vertical-align: middle;
+    white-space: pre;
+    line-height: inherit;
+}
+
+.kinetic-original,
+.kinetic-duplicate {
+    display: block;
+    white-space: pre;
+}
+
+.kinetic-duplicate {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.kinetic-char {
+    display: inline-block;
+    position: relative;
+    transform: translateY(0);
+    will-change: transform;
+
+    transition: transform 0.45s cubic-bezier(0.76, 0, 0.24, 1);
+
+    /* Hover out: right to left */
+    transition-delay: calc((var(--total-chars) - var(--char-index) - 1) * 0.035s);
+}
+
+/* Incoming letters start below */
+.kinetic-duplicate .kinetic-char {
+    transform: translateY(110%);
+}
+
+/* Hover in: left to right, individually but quickly */
+.kinetic-link:hover .kinetic-char,
+.kinetic-link:focus-visible .kinetic-char {
+    transition-delay: calc(var(--char-index) * 0.025s);
+}
+
+/* Original letters move upward */
+.kinetic-link:hover .kinetic-original .kinetic-char,
+.kinetic-link:focus-visible .kinetic-original .kinetic-char {
+    transform: translateY(-110%);
+}
+
+/* Replacement letters roll upward */
+.kinetic-link:hover .kinetic-duplicate .kinetic-char,
+.kinetic-link:focus-visible .kinetic-duplicate .kinetic-char {
+    transform: translateY(0);
+}
+
+
+
+/* ==========================================================================
+   PAGE ENTRANCE: EVERYTHING FADES UP FROM DARK AND SLOWLY SETTLES INTO PLACE
+   ========================================================================== */
+
+@keyframes enter-cine {
+    from {
+        opacity: 0;
+        scale: 1.05;            /* starts slightly zoomed in, then settles */
+        translate: 0 24px;      /* and slightly lower */
+        filter: brightness(0.35);   /* starts dark, like an exposure coming up */
+    }
+}
+
+/* the home content is controlled by your script for fade and movement, so it only gets the dark-to-bright and the settle */
+@keyframes enter-cine-hero {
+    from {
+        scale: 1.05;
+        filter: brightness(0.35);
+    }
+}
+
+/* "backwards" means they only use the animation before it starts, so your hover and scroll opacity still work afterwards */
+.hero-content {
+    transform-origin: left center;
+    animation: enter-cine-hero 2s cubic-bezier(0.16, 1, 0.3, 1) 0.8s backwards;   /* 2s = how long it takes */
+}
+
+.brand {
+    animation: enter-cine 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s backwards;   /* name */
+}
+
+.nav-links {
+    animation: enter-cine 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s backwards;   /* nav links */
+}
+
+.work-card {
+    animation: enter-cine 2s cubic-bezier(0.16, 1, 0.3, 1) 1.2s backwards;   /* cards, one after another */
+}
+
+.work-card:nth-child(2) { animation-delay: 1.4s; }
+.work-card:nth-child(3) { animation-delay: 1.6s; }
+.work-card:nth-child(4) { animation-delay: 1.8s; }
+
+.hero-location {
+    animation: enter-cine 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards;   /* bottom-left text */
+}
+
+/* the magnifier uses a copy of the page, so the copy skips the entrance */
+html.is-lens * {
+    animation: none !important;
+}
+
+/* people who turn motion off in their system settings get no entrance */
+@media (prefers-reduced-motion: reduce) {
+    .hero-content, .brand, .nav-links, .mobile-menu-toggle, .work-card, .hero-location, .contact-wordmark.is-in { animation: none; }
+}
+
+
+
+
+
+/* ==========================================================================
+   MOBILE: 760PX AND BELOW
+   ALL MOBILE OVERRIDES LIVE HERE
+   ========================================================================== */
+
+@media (max-width: 760px) {
+
+    :root {
+        --page-padding: 5vw;
+        --nav-size: 13px;   /* nav and location text size on mobile */
+
+        --btn-text: 15px;   /* the blue buttons on a phone */
+        --btn-h: 40px;
+        --btn-pad: 20px;
+    }
+
+
+    /* NAVIGATION */
+
+    .mobile-menu-toggle {
+        display: block;
+        align-self: flex-start;
+        font-size: 20px;
+        font-weight: 300;
+        line-height: 15px;
+    }
+
+    /* MOBILE MENU: THE ICON TURNS INTO AN X, THE BACKGROUND DROPS DOWN, THEN THE LINKS FADE IN */
+
+    /* THE ICON: TWO LINES THAT SLIDE TOGETHER AND ROTATE INTO AN X */
+    .menu-icon {
+    position: relative;
+    top: -1px;   /* moves the = up. Raise it for higher, lower it for less */
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    vertical-align: middle;
+}
+
+    .menu-bar {
+        position: absolute;
+        left: 0;
+        top: 50%;
+        width: 100%;
+        height: 1.5px;        /* line thickness */
+        margin-top: -0.75px;
+        background: currentColor;
+        transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    .menu-bar:nth-child(1) {
+        transform: translateY(-2.25px) rotate(0deg);   /* the top line of the "=": lower the number to bring the lines closer, raise it to move them apart */
+    }
+
+    .menu-bar:nth-child(2) {
+        transform: translateY(2.25px) rotate(0deg);    /* the bottom line */
+    }
+
+    .site-navbar.menu-open .menu-bar:nth-child(1) {
+        transform: translateY(0) rotate(45deg);
+    }
+
+    .site-navbar.menu-open .menu-bar:nth-child(2) {
+        transform: translateY(0) rotate(-45deg);
+    }
+
+
+    /* THE BACKGROUND: IT WAITS ABOVE THE SCREEN AND DROPS DOWN WHEN THE MENU OPENS.
+       It's taller than the screen: the extra part at the bottom is the soft edge, so there's no seam */
+    .menu-overlay {
+        display: block;   /* shows on phones only */
+        --edge: 260px;    /* how tall the soft edge is */
+
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: calc(var(--edge) * -1);   /* extends below the screen by the height of the soft edge */
+        z-index: -1;   /* behind the name, the button and the links, above the page */
+        pointer-events: none;
+
+        background: linear-gradient(
+            to bottom,
+            var(--bg-base) 0,
+            var(--bg-base) calc(100% - var(--edge)),
+            color-mix(in srgb, var(--bg-base) 97%, transparent) calc(100% - var(--edge) * 0.85),
+            color-mix(in srgb, var(--bg-base) 88%, transparent) calc(100% - var(--edge) * 0.65),
+            color-mix(in srgb, var(--bg-base) 62%, transparent) calc(100% - var(--edge) * 0.45),
+            color-mix(in srgb, var(--bg-base) 30%, transparent) calc(100% - var(--edge) * 0.25),
+            color-mix(in srgb, var(--bg-base) 8%, transparent) calc(100% - var(--edge) * 0.10),
+            transparent 100%
+        );
+
+        transform: translateY(-100%);
+        transition: transform 0.85s cubic-bezier(0.55, 0, 0.25, 1) 0.05s;   /* CLOSING: how long it takes to go back up, and the short wait before it starts */    
+    }
+
+    .site-navbar.menu-open .menu-overlay {
+        transform: translateY(0);
+        transition: transform 1.5s cubic-bezier(0.7, 0, 0.2, 1) 0s;   /* OPENING: how long it takes to drop */
+        pointer-events: auto;   /* the page behind can't be tapped while the menu is open */
+    }
+
+
+    /* THE LINKS: CENTERED, THE SAME TYPE AS THE DESKTOP NAV. THEY RISE IN ONE AFTER ANOTHER */
+    .nav-links {
+        position: fixed;
+        top: 50%;
+        left: 0;
+        width: 100%;
+        transform: translateY(-50%);
+
+        flex-direction: column;
+        align-items: center;
+        gap: 38px;   /* space between the links */
+
+        font-size: 15px;   /* link size: the size of your desktop nav */
+
+        visibility: hidden;
+        transition: visibility 0s linear 0.4s;
+    }
+
+    .nav-links a {
+        opacity: 0;
+        transform: translateY(14px);
+        transition: opacity 0.3s ease, transform 0.3s ease;   /* closing: they fade out together */
+    }
+
+    .site-navbar.menu-open .nav-links {
+        visibility: visible;
+        transition: visibility 0s;
+    }
+
+    .site-navbar.menu-open .nav-links a {
+        opacity: 1;
+        transform: none;
+        transition: opacity 0.8s ease, transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .site-navbar.menu-open .nav-links a:nth-child(1) { transition-delay: 1s; }      /* Work */
+    .site-navbar.menu-open .nav-links a:nth-child(2) { transition-delay: 1.15s; }   /* About */
+    .site-navbar.menu-open .nav-links a:nth-child(3) { transition-delay: 1.3s; }    /* Contact */
+
+
+    /* HOME + WORK: THE SAME SIDEWAYS SCROLL AS DESKTOP.
+       The home screen is exactly one screen wide, so the work cards start out of the screen on the right */
+
+    .home-section {
+        width: 100vw;
+        min-width: 100vw;
+        padding-right: var(--page-padding);
+    }
+
+
+        /* BLUE DESCRIPTIONS ON MOBILE: 16px */
+    .about-panel,
+    .contact-message,
+    .contact-credit {
+        font-size: 16px;
+    }
+
+    /* HERO ON MOBILE: the title fills more of the width, and the description shrinks gradually with the screen */
+    .main-heading {
+        font-size: 19.5vw;
+    }
+
+    .hero-description {
+        font-size: clamp(14px, calc(2.2vw + 7.5px), 18px);
+        text-wrap: pretty;
+    }
+
+    /* .main-heading {
+        font-size: 60px;
+        line-height: 65px;
+        letter-spacing: -2px;
+    }
+
+    .gothic-accent {
+        display: inline-block;
+        font-size: 80px;
+        line-height: 60px;
+        letter-spacing: -3px;
+    } */
+
+    .hero-invitation {
+        bottom: 55px;
+        width: 75%;
+        max-width: 340px;
+    }
+
+    .invitation-text {
+        margin-bottom: 14px;
+        font-size: clamp(19px, 5vw, 23px);
+        line-height: 1.15;
+    }
+
+    .invitation-link {
+        font-size: 9px;
+    }
+
+
+    /* PROJECTS: SMALLER CARDS
+       ORDER: IMAGE, APP NAME, TITLE, THEN TAGS */
+
+    .work-grid {
+        gap: 20px;
+        margin-top: calc(var(--work-top, 0px) - 1px);   /* raises the works on phones. Raise the 20px to go higher */
+    }
+
+    .work-card {
+        flex-basis: min(82vw, 470px);   /* card width on mobile: 82% of the screen, but never wider than 470px, the same as the smallest desktop card */
+    }
+
+    .work-image {
+        aspect-ratio: 3 / 2;
+        border-radius: 14px;
+    }
+
+    /* lets the app name and tags be reordered around the title */
+    .work-head {
+        display: contents;
+    }
+
+    .work-app {
+        order: 1;
+        margin-top: 16px;
+        font-size: 13px;
+    }
+
+    .work-title {
+        order: 2;
+        max-width: none;
+        margin-top: 10px;
+        font-size: clamp(15px, 3.6vw, 17px);
+    }
+
+    .work-tags {
+        order: 3;
+        margin-top: 14px;
+    }
+
+    .work-tag {
+        font-size: 11px;
+    }
+
+
+    /* ABOUT: STACKED */
+
+    .about-section {
+        --about-gap: 48px;   /* the space between the statement and the portrait, and between the description and Experience. Change this one number */
+
+        margin-top: -100px;   /* the same as the top padding on mobile */
+        grid-template-columns: 1fr;
+        row-gap: var(--about-gap);
+        padding: 100px var(--page-padding) 70px;
+    }
+
+    .about-main {
+        --statement-size: 29px;   /* statement size on mobile */
+    }
+
+    .about-notes {
+        margin-top: var(--about-gap);
+        grid-template-columns: 1fr;   /* portrait above the tabs */
+        row-gap: 30px;                /* space between the portrait and the tabs */
+    }
+
+    .about-photo {
+        width: 99%;            /* the full width of the page content, inside the site padding */
+        aspect-ratio: 16 / 10;   /* picture shape on mobile */
+        margin: 0 auto;
+    }
+
+    .about-resume {
+        margin-top: 0;
+    }
+
+
+    /* CONTACT: ORDER ON A PHONE
+       message, buttons and credit, then links, then clock */
+
+    .contact-section {
+        margin-top: -15px;   /* keeps the phone spacing as it was */
+        padding-top: 0;
+    }
+
+    .contact-content {
+        top: 105px;   /* space above the contact contents on a phone. Raise it to lower everything more */
+        flex-direction: column;   /* stacked */
+        align-items: flex-start;
+        gap: 40px;   /* space between the blocks */
+    }
+
+    .contact-side {
+        display: contents;   /* lets the clock and the links be ordered separately */
+    }
+
+    .contact-columns {
+        width: auto;
+        margin-top: 0;
+        justify-content: start;
+        column-gap: 30px;
+    }
+
+    .contact-clock {
+        order: 1;   /* the clock goes after the links */
+    }
+
+    /* .contact-wordmark {
+        left: var(--page-padding);
+        right: auto;
+        width: auto;
+
+        text-align: left;
+        font-size: clamp(125px, 34vw, 260px);
+
+        letter-spacing: -0.065em;
+        bottom: -0.04em;
+    } */
+
+    /* NO TRANSITIONS WHILE THE WINDOW IS BEING RESIZED (script.js adds this class) */
+.is-resizing *,
+.is-resizing *::before,
+.is-resizing *::after {
+    transition: none !important;
+}
+
+}
+
+
+
+
+
+
+
+
+
+/* ==========================================================================
+   CASE STUDY
+   ========================================================================== */
+html { scroll-behavior: smooth; }
+
+/* the column width (--case-w) is worked out once and shared by the context, the details and the page.
+   --h is the height used for sizing: the real height, but never less than 900px, so short windows scroll instead of shrinking the picture.
+   (900px keeps the picture wider than the contents. Lower it and the picture gets smaller on short windows)
+   The 240px is the room kept for the text above the picture: lower it for a bigger picture, raise it for a smaller one (it was 268px) */
+.case-context,
+.case-details,
+.case-page {
+    --h: max(100svh, 900px);
+    --pad-top: clamp(84px, calc(var(--h) * 0.105), 104px);
+    --gap: clamp(18px, calc(var(--h) * 0.04), 44px);
+    --case-w: clamp(min(68vw, 520px), calc((var(--h) - var(--pad-top) - var(--gap) - 240px) * 1.6), min(68vw, 1500px));
+    --text-w: clamp(min(66.7vw, 820px), calc((var(--h) - 175px) * 1.12), min(66.7vw, 1400px));   /* only sizes the title and the space above the intro */
+}
+
+/* CONTEXT: the first screen. Centered column: Ours, title, intro, then the picture */
+.case-context {
+    position: relative;
+    top: 4px;   /* moves the whole first screen: bigger = lower, 0 = where it was. (Phones have their own, in the phone section) */
+    min-height: 100svh;
+    padding: var(--pad-top) 0 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.case-context > * { width: var(--case-w); }
+
+.case-context-text { position: relative; top: 0; }   /* the text block's height: -8px = higher, 0 = a little lower, 8px = lower still */
+
+.case-context-picture { margin: var(--gap) 0 0; }
+
+.case-context-picture img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: clamp(14px, 1.6vw, 24px);
+    background: #181a21;
+}
+
+/* DETAILS: Role, Team, Duration, Tools. Each column is as wide as its text, spread so the first starts at the picture's left edge
+   and the last ends at its right edge, with equal space between. The values use the soft grey */
+.case-details {
+    width: var(--case-w);
+    margin: 64px auto clamp(64px, 10vh, 112px);
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    column-gap: 24px;   /* the least space between the columns */
+}
+
+.case-details dd {
+    margin-top: 8px;
+    font: 400 clamp(16px, 1.2vw, 20px) / 1.45 'Inter', sans-serif;
+    color: var(--hero-soft);
+}
+
+/* PAGE: the index on the left, the contents on the right. The contents end where the picture ends.
+   The contents are 95% as wide as the picture, so they sit close to the center of the screen. 1 = exactly as wide as the picture (fully centered) */
+.case-page {
+    padding: 0 calc((100vw - var(--case-w)) / 2) 0 var(--page-padding);
+    display: grid;
+    grid-template-columns: calc(var(--nav-size) * 10.2) minmax(0, calc(var(--case-w) * 0.95));   /* index (as wide as your name) | contents */
+    justify-content: space-between;
+    column-gap: 120px;   /* the least space between the index and the contents (the contents get narrower first) */
+}
+
+.case-contents > .case-section:first-child { margin-top: 0; }
+
+/* INDEX: the back button and the links. It sticks while you scroll */
+.case-index {
+    position: sticky;
+    top: 135px;
+    align-self: start;
+    justify-self: end;
+    width: max-content;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.case-index .case-back-button {
+    margin-top: 6px;   /* lines the top of the button up with the top of the word "Problem". Raise it to go lower */
+    font: 400 26px / 1 'Inter', sans-serif;
+    padding: 0;
+}
+
+/* THE BACK ARROW: the same roll as the LinkedIn icon. Two arrows stacked, the window shows one */
+.case-back-icon {
+    display: block;
+    width: 1.2em;
+    height: 1.2em;
+    overflow: hidden;
+}
+
+.case-back-track {
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.case-back-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 1.2em;
+    width: 1.2em;
+    height: 1.2em;
+    transform: rotate(-90deg);   /* points left. The roll still goes up, because only the arrow itself is turned */
+}
+
+.case-back-button:hover .case-back-track,
+.case-back-button:focus-visible .case-back-track {
+    transform: translateY(-50%);   /* half of the two stacked arrows = one arrow up */
+}
+
+.case-index-links {
+    margin-top: 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.case-index-links a {
+    font: 400 clamp(15px, 1.1vw, 18px) 'Inter', sans-serif;
+    text-transform: capitalize;
+    color: var(--hero-muted);
+    opacity: 0.6;
+    text-decoration: none;
+    transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+.case-index-links a:hover { opacity: 1; }
+
+.case-index-links a.is-active {
+    font-weight: 500;
+    color: var(--hero-cream);
+    opacity: 1;
+}
+
+/* LITTLE TITLES: mono and grey, every word starts with a capital letter (the "Ours" label at the top and the text under the big numbers use this too) */
+.case-context-label,
+.case-section-label,
+.case-details dt,
+.case-number-label {
+    font: clamp(13px, 1vw, 15px) 'IBM Plex Mono', monospace;
+    text-transform: capitalize;
+    letter-spacing: 0.2px;
+    word-spacing: -0.28em;   /* closer to 0 = wider gaps between words (it was -0.35em) */
+    color: var(--hero-muted);
+}
+
+/* TITLES: Inter, cream, balanced lines */
+.case-context-title,
+.case-section-title,
+.case-box-title {
+    margin-top: 16px;
+    font: 500 1em 'Inter', sans-serif;
+    color: var(--hero-cream);
+    text-wrap: balance;
+}
+
+.case-context-title {
+    margin-top: 10px;
+    font-size: clamp(22px, calc(var(--text-w) * 0.04), 36px);
+    line-height: 1.22;
+    letter-spacing: -0.03em;
+}
+
+.case-section-title {
+    max-width: 22em;
+    margin: 11px 0 14px;
+    font-size: clamp(20px, 1.8vw, 27px);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+}
+
+.case-box-title {
+    max-width: 22em;
+    margin: 0 0 12px;
+    font-size: clamp(17px, 1.3vw, 21px);
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+}
+
+/* DESCRIPTIONS: exactly the hero description font line (the intro, the descriptions, the box text, the dash points and the thank you line) */
+.case-context-intro,
+.case-thanks,
+.case-description,
+.case-box p,
+.case-box li {
+    font: 400 clamp(18px, 1.3vw, 26px) / 1.5 'Inter', sans-serif;
+    letter-spacing: -0.1px;
+    word-spacing: -1.1px;
+    color: var(--hero-blue);
+}
+
+.case-box p,
+.case-box li {
+    color: var(--hero-muted);   /* the text inside the boxes is the same grey as the little titles */
+}
+
+.case-box p { text-wrap: balance; }   /* the lines come out about the same length, like the titles */
+
+/* the dash points: top row and bottom row come out about the same length (desktop only, phones keep the normal wrap) */
+@media (min-width: 761px) {
+    .case-description li,
+    .case-box li { text-wrap: balance; }
+}
+
+/* the Solution section's text: balanced on desktop AND phones */
+#solution .case-description p { text-wrap: balance; }
+
+/* more than one paragraph in a box: space between them (the same space as the descriptions) */
+.case-box p + p { margin-top: 1.2em; }
+
+/* "Owned the Availability feature..." is cream */
+.case-context-role { color: var(--hero-cream); }
+
+/* SPECIAL THANKS: the regular words are the soft grey, the names (the b tags) are cream and bolder */
+.case-thanks { color: var(--hero-soft); }
+.case-thanks b { color: var(--hero-cream); font-weight: 600; }
+
+.case-description { max-width: 36em; }
+
+.case-description p + p { margin-top: 1.2em; }
+
+/* DASH LISTS: short points. Outside a box they keep the description blue, inside a box they are the box grey.
+   To change the space between points: li + li. To move the text away from the dash: padding-left */
+.case-description ul,
+.case-box ul {
+    padding: 0;
+    list-style: none;
+}
+
+.case-description ul { margin-top: 1em; }
+.case-box ul { margin: 0; }
+
+.case-description ul + p { margin-top: 1.2em; }
+
+.case-description li,
+.case-box li {
+    position: relative;
+    padding-left: 1.4em;
+}
+
+.case-description li + li,
+.case-box li + li { margin-top: 0.55em; }
+
+.case-description li::before,
+.case-box li::before {
+    content: "\2013";   /* the dash (it takes the color of its point) */
+    position: absolute;
+    left: 0;
+}
+
+/* a title inside a description (outside a box): the same title as the boxes, with space above it */
+.case-description > * + .case-box-title { margin-top: clamp(28px, 3vw, 40px); }
+.case-description .case-box-title + ul { margin-top: 0; }
+
+/* a description that comes after a picture or a box */
+.case-picture-box + .case-description,
+.case-box + .case-description { margin-top: clamp(28px, 3.5vw, 48px); }
+
+.case-context-intro {
+    max-width: none;   /* as wide as the picture */
+    margin-top: clamp(10px, calc(var(--text-w) * 0.015), 18px);
+    color: var(--hero-soft);   /* "Ours is a mobile app..." uses the soft grey */
+    text-wrap: balance;
+}
+
+.case-context-intro b { font-weight: 500; }
+
+/* the role line ("Shaped product direction...") sits inside the intro. On desktop (1100px and wider) it stays on ONE line the width of the picture.
+   Below that, and on phones, it wraps in balanced lines like the intro */
+.case-context-role {
+    display: block;
+    margin-top: 14px;   /* the gap above the role line (same 14px as the home page) */
+}
+
+@media (min-width: 1100px) {
+    .case-context-role { white-space: nowrap; }
+}
+
+/* SPECIAL THANKS: the very end of the contents, after the last two pictures. Full width (no line balancing) */
+.case-thanks {
+    max-width: none;
+    margin-top: clamp(56px, 8vh, 88px);
+}
+
+/* SECTIONS */
+.case-section {
+    margin-top: clamp(72px, 11vh, 120px);
+    scroll-margin-top: 130px;
+}
+
+/* FILLED BOXES (no outlines): text boxes, big numbers and picture boxes share the same look */
+.case-box,
+.case-number,
+.case-picture-box {
+    border-radius: clamp(16px, 1.8vw, 28px);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.case-box { padding: clamp(22px, 2.6vw, 36px); }
+
+.case-section > .case-box { margin-top: clamp(24px, 3vw, 36px); }
+
+/* THE BIG NUMBERS: each one in its own box */
+.case-numbers {
+    margin-top: clamp(28px, 3vw, 40px);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 1.6vw, 20px);
+}
+
+.case-number { padding: clamp(18px, 2vw, 28px); }
+
+/* the big numbers: the same mono font as the little titles (500 is the heaviest Plex Mono your font link loads) */
+.case-number-value {
+    display: block;
+    font: 500 clamp(30px, 2.8vw, 42px) / 1 'IBM Plex Mono', monospace;
+    letter-spacing: -0.02em;
+    color: var(--hero-cream);
+}
+
+/* the text under the numbers: same mono font as the little titles, a little smaller, with wider word spacing */
+.case-number-label {
+    display: block;
+    margin-top: 12px;
+    font-size: clamp(12px, 0.9vw, 14px);
+    word-spacing: -0.07em;   /* closer to 0 = wider gaps between words. The little titles use -0.28em */
+    line-height: 1.4;
+}
+
+/* PICTURE BOXES */
+.case-picture-box {
+    margin-top: clamp(28px, 3.5vw, 48px);
+    padding: clamp(20px, 3vw, 48px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.case-picture-box img {
+    display: block;
+    width: 100%;
+    max-width: 560px;
+    border-radius: 10px;
+}
+
+/* two pictures inside ONE box, side by side (Research) */
+.case-picture-box.is-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(16px, 2.4vw, 32px);
+    align-items: start;
+}
+
+.case-picture-box.is-pair img { max-width: none; }
+
+/* THE LAST TWO PICTURES: two separate boxes, side by side, horizontal pictures */
+.case-pair {
+    margin-top: clamp(72px, 11vh, 120px);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(12px, 1.6vw, 20px);
+}
+
+.case-pair .case-picture-box {
+    margin-top: 0;
+    padding: clamp(14px, 1.8vw, 24px);
+}
+
+.case-pair img {
+    max-width: none;
+    aspect-ratio: 16 / 10;   /* horizontal. Change to 16 / 9 for wider, 3 / 2 for taller */
+    object-fit: cover;
+}
+
+/* boxes and pictures stacked together */
+.case-section-title + .case-box { margin-top: 0; }
+:is(.case-box, .case-picture-box) + :is(.case-box, .case-picture-box) { margin-top: 20px; }
+
+/* TWO TEXT BOXES SIDE BY SIDE (UI Design). Equal columns on desktop, stacked on phones */
+.case-box-row {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.case-box-row > .case-box { margin-top: 0; }
+
+/* FOOTER: just the Get in touch button, on the right */
+.case-contents-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 64px 0 80px;
+}
+
+/* THE TOP OF THE PAGE ENTERS LIKE THE HOME PAGE */
+.case-context-label,
+.case-context-title,
+.case-context-intro,
+.case-context-picture {
+    animation: enter-cine 1.8s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) backwards;
+}
+
+.case-context-title { --d: 0.1s; }
+.case-context-intro { --d: 0.2s; }
+.case-context-picture { --d: 0.3s; }
+
+@media (prefers-reduced-motion: reduce) {
+    .case-context-label,
+    .case-context-title,
+    .case-context-intro,
+    .case-context-picture { animation: none; }
+    .case-back-track { transition: none; }
+    html { scroll-behavior: auto; }
+}
+
+/* PHONES: the only change in layout. Everything stacks full width */
+@media (max-width: 760px) {
+
+    .case-context,
+    .case-details,
+    .case-page { --case-w: calc(100vw - 2 * var(--page-padding)); }
+
+    .case-context {
+        top: 0;   /* the desktop nudge does not apply on phones */
+        min-height: 0;
+        padding: 104px 0 32px;   /* the first number is the space at the top: smaller = higher (it was 110px) */
+        justify-content: flex-start;
+    }
+
+    .case-context-picture { margin-top: 40px; }
+
+    .case-context-title {
+        font-size: clamp(25px, 6.9vw, 32px);
+        line-height: 1.15;
+    }
+
+    .case-context-intro { margin-top: 14px; }
+
+    /* descriptions are 16px on phones, the same as the hero description */
+    .case-context-intro,
+    .case-thanks,
+    .case-description,
+    .case-box p,
+    .case-box li { font-size: 16px; }
+
+    .case-details {
+        margin-top: 8px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        justify-content: normal;
+        row-gap: 24px;
+        column-gap: 24px;
+    }
+
+    .case-page {
+        padding: 16px var(--page-padding) 0;
+        grid-template-columns: minmax(0, 1fr);
+        column-gap: 0;
+    }
+
+    /* the index (and its arrow) is hidden on phones */
+    .case-index { display: none; }
+
+    /* the little titles (including "Ours") are all 13px on phones */
+    .case-context-label,
+    .case-section-label,
+    .case-details dt { font-size: 13px; }
+
+    .case-section-title { font-size: clamp(20px, 5.4vw, 24px); max-width: none; }
+    .case-box-title { font-size: 17px; }
+
+    /* the big numbers: 2 per row, number on top of its label */
+    .case-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .case-number { padding: 16px; }
+    .case-number-label { font-size: 12px; }
+
+    .case-picture-box.is-pair,
+    .case-pair,
+    .case-box-row { grid-template-columns: 1fr; }
+
+    .case-contents-footer { padding: 48px 0 60px; }
+
+}
