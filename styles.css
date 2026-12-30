@@ -703,8 +703,8 @@ html.is-lens .cursor-glow {
 .about-statement {
     max-width: calc(var(--statement-size) * 24);   /* the width everything under it copies */
     font: 500 var(--statement-size) / 1.15 'Inter', sans-serif;
-    letter-spacing: -0.03em;
-    word-spacing: -0.06em; 
+    letter-spacing: -0.04em;
+    word-spacing: -0.04em; 
     color: var(--hero-cream);
 }
 
@@ -802,11 +802,10 @@ html.is-lens .cursor-glow {
     font: clamp(16px, 1.3vw, 26px) / 1.4 'Inter', sans-serif;   /* description size: the same as the hero description */
     letter-spacing: -0.1px;
     word-spacing: -1px;
-    color: var(--hero-blue);
+    color: var(--hero-soft);
 
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.4s ease, visibility 0s linear 0.4s;
     max-width: 95%;
     text-wrap: balance;
 }
@@ -814,7 +813,6 @@ html.is-lens .cursor-glow {
 .about-panel.is-active {
     opacity: 1;
     visibility: visible;
-    transition: opacity 0.4s ease, visibility 0s;
 }
 
 /* ABOUT COLLAGE: ONE STACK OF PICTURES PER TAB (hidden, because its HTML is commented out)
@@ -901,8 +899,8 @@ html.is-lens .cursor-glow {
     margin-top: 65px;   /* the gap between About and Contact */
 
     width: 100%;
-height: calc(100vh - 40px);    /* 80px shorter than a full screen. Raise it for a shorter section */
-height: calc(100svh - 40px);
+height: calc(100vh - 0px);    /* 80px shorter than a full screen. Raise it for a shorter section */
+height: calc(100svh - 0px);
 
     overflow: hidden;
     isolation: isolate;
@@ -1361,12 +1359,12 @@ html.is-lens * {
 
     /* HERO ON MOBILE: the title fills more of the width, and the description shrinks gradually with the screen */
     .main-heading {
-        font-size: 19.5vw;
+        font-size: 28vw;   /* fills the content width on a phone. If the last letter touches the right edge, lower it. If there's still space, raise it */
     }
 
     .hero-description {
-        font-size: clamp(14px, calc(2.2vw + 7.5px), 18px);
-        text-wrap: pretty;
+        font-size: clamp(15px, calc(2.4vw + 8px), 19px);   /* bigger on wide phones, smaller on narrow ones */
+
     }
 
     /* .main-heading {
@@ -1402,9 +1400,14 @@ html.is-lens * {
     /* PROJECTS: SMALLER CARDS
        ORDER: IMAGE, APP NAME, TITLE, THEN TAGS */
 
+    .work-section {
+        display: flex;
+        align-items: center;   /* the cards sit in the vertical middle of the screen on phones */
+    }
+
     .work-grid {
         gap: 20px;
-        margin-top: calc(var(--work-top, 0px) - 1px);   /* raises the works on phones. Raise the 20px to go higher */
+        margin-top: 0;   /* on phones the cards are centered, so they no longer follow the title's top */
     }
 
     .work-card {
@@ -1431,7 +1434,7 @@ html.is-lens * {
         order: 2;
         max-width: none;
         margin-top: 10px;
-        font-size: clamp(15px, 3.6vw, 17px);
+        font-size: clamp(16px, 3.6vw, 18px);
     }
 
     .work-tags {

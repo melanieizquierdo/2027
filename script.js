@@ -426,37 +426,31 @@ function fitContactWordmark() {
 
     const ctx = document.createElement("canvas").getContext("2d");
 
-    // Older browsers keep the CSS fallback font-size
-    if (!("letterSpacing" in ctx)) return;
-
     const section = wordmark.closest(".contact-section");
     const padding = parseFloat(getComputedStyle(section).paddingLeft);
     const targetWidth = section.clientWidth - padding * 2;
 
     const style = getComputedStyle(wordmark);
     const testSize = 200;
+    const text = wordmark.textContent.trim();
     const spacingEm =
         parseFloat(style.letterSpacing) / parseFloat(style.fontSize);
 
     ctx.font = `${style.fontWeight} ${testSize}px ${style.fontFamily}`;
-    ctx.letterSpacing = `${spacingEm * testSize}px`;
 
-    // Measures the visible ink of the letters, not the text box
-    const metrics = ctx.measureText(wordmark.textContent.trim());
+    // Measures the visible ink of the letters, not the text box.
+    // The letter spacing is added by hand, because some phones' canvas ignores it.
+    const metrics = ctx.measureText(text);
+    const gaps = Array.from(text).length - 1;
     const inkWidth =
-        metrics.actualBoundingBoxLeft + metrics.actualBoundingBoxRight;
+        metrics.actualBoundingBoxLeft + metrics.actualBoundingBoxRight +
+        spacingEm * testSize * gaps;
     const scale = targetWidth / inkWidth;
 
     wordmark.style.fontSize = `${testSize * scale}px`;
     wordmark.style.transform =
         `translateX(${metrics.actualBoundingBoxLeft * scale}px)`;
 }
-
-document.fonts
-    .load("200px UnifrakturMaguntia")
-    .then(fitContactWordmark);
-
-window.addEventListener("resize", fitContactWordmark);
 
 
 /* ==========================================================================
@@ -849,7 +843,7 @@ window.addEventListener("resize", fitContactWordmark);
         const height = window.innerHeight;
 
         // 0 when the statement enters at the bottom of the screen, 1 once it has reached the upper middle
-        const progress = clamp((height * 0.9 - top) / (height * 0.55), 0, 1);
+        const progress = clamp((height * 0.85 - top) / (height * 0.61), 0, 1);
 
         spans.forEach((span, i) => {
 
