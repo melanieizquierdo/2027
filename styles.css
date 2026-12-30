@@ -353,7 +353,7 @@ html.is-lens .cursor-glow {
 }
 
 .hero-description {
-    font: 400 clamp(18px, calc(1.6vw + 2.3px), 21px) / 1.4 'Inter', sans-serif;  /* 1st number = smallest size, 2nd = grows with the screen, 3rd = largest size */
+    font: 400 clamp(17px, calc(1.6vw + 2.3px), 21px) / 1.5 'Inter', sans-serif;  /* 1st number = smallest size, 2nd = grows with the screen, 3rd = largest size */
     letter-spacing: -0.1px;
     word-spacing: -1.1px;
     color: var(--hero-blue);
@@ -600,7 +600,7 @@ html.is-lens .cursor-glow {
     color: inherit;
     text-decoration: none;
 
-    opacity: 0.3;                   /* resting opacity, the same as the "other cards" when one is hovered */
+    opacity: 0.4;                   /* resting opacity, the same as the "other cards" when one is hovered */
     transition: opacity 0.4s ease;  /* how fast it brightens when you start scrolling */
 }
 
@@ -908,8 +908,8 @@ html.is-lens .cursor-glow {
     margin-top: 65px;   /* the gap between About and Contact */
 
     width: 100%;
-height: calc(100vh - 40px);    /* 80px shorter than a full screen. Raise it for a shorter section */
-height: calc(100svh - 40px);
+height: calc(100vh - 70px);    /* 80px shorter than a full screen. Raise it for a shorter section */
+height: calc(100svh - 70px);
 
     overflow: hidden;
     isolation: isolate;
@@ -1375,11 +1375,12 @@ html.is-lens * {
 
     /* HERO ON MOBILE: the title fills more of the width, and the description shrinks gradually with the screen */
     .main-heading {
-        font-size: 27vw;
+        font-size: 26vw;
     }
 
     .hero-description {
         text-wrap: wrap;
+        max-width: 95%;
     }
 
     .hero-description .fade-word {
@@ -1483,7 +1484,7 @@ html.is-lens * {
 
     .about-statement {
     text-wrap: balance;
-    max-width: 99%;
+    max-width: 98%;
     }
 
 
@@ -1575,8 +1576,6 @@ html.is-lens * {
 }
 
 }
-
-
 
 
 
