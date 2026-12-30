@@ -1381,7 +1381,7 @@ html.is-lens * {
 
     /* HERO ON MOBILE: the title fills more of the width, and the description shrinks gradually with the screen */
     .main-heading {
-        font-size: 25vw;
+        font-size: 24vw;
     }
 
     .hero-description {
