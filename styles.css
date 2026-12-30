@@ -353,7 +353,7 @@ html.is-lens .cursor-glow {
 }
 
 .hero-description {
-    font: 400 clamp(17px, calc(1.6vw + 2.3px), 21px) / 1.5 'Inter', sans-serif;  /* 1st number = smallest size, 2nd = grows with the screen, 3rd = largest size */
+    font: 400 clamp(18px, calc(1.6vw + 2.3px), 21px) / 1.5 'Inter', sans-serif;  /* 1st number = smallest size, 2nd = grows with the screen, 3rd = largest size */
     letter-spacing: -0.1px;
     word-spacing: -1.1px;
     color: var(--hero-blue);
@@ -1049,14 +1049,14 @@ height: calc(100svh - 10px);
 
 .contact-wordmark {
     position: absolute;
-    left: var(--page-padding);
+    left: calc(var(--page-padding) - 0.034em);   /* pulls the ink of the C onto the padding line */
     bottom: -0.105em;
 
     text-align: left;
     white-space: nowrap;
 
     font-family: 'UnifrakturMaguntia', cursive;
-    font-size: clamp(90px, 32.8vw, 480px); /* fallback until the script runs */
+    font-size: calc((100vw - 2 * var(--page-padding)) / 2.745);   /* the word's ink is 2.745 times its font size wide, so this fills exactly the space between the page paddings */ /* fallback until the script runs */
     line-height: 0.85;
     font-weight: 400;
     letter-spacing: -0.055em;
@@ -1364,16 +1364,18 @@ html.is-lens * {
 
 
         /* BLUE DESCRIPTIONS ON MOBILE: 16px */
-    .hero-description,
+    /* BLUE DESCRIPTIONS ON MOBILE: 16px */
     .about-panel,
     .contact-message,
     .contact-credit {
-        font-size: clamp(16px, calc(2.2vw + 8.4px), 18px);
+        font-size: 16px;
+        text-wrap: pretty;
     }
+
 
     /* HERO ON MOBILE: the title fills more of the width, and the description shrinks gradually with the screen */
     .main-heading {
-        font-size: 24vw;
+        font-size: 26vw;
     }
 
     .hero-description {
@@ -1440,7 +1442,7 @@ html.is-lens * {
     .work-app {
         order: 1;
         margin-top: 16px;
-        font-size: 13px;
+        font-size: 11px;
     }
 
     .work-title {
@@ -1475,6 +1477,11 @@ html.is-lens * {
         --statement-size: 29px;   /* statement size on mobile */
     }
 
+    .about-statement {
+    text-wrap: balance;
+    }
+
+
     .about-notes {
         margin-top: var(--about-gap);
         grid-template-columns: 1fr;   /* portrait above the tabs */
@@ -1483,13 +1490,18 @@ html.is-lens * {
 
     .about-photo {
         width: 99%;            /* the full width of the page content, inside the site padding */
-        aspect-ratio: 16 / 10;   /* picture shape on mobile */
+        aspect-ratio: 16 / 11;   /* picture shape on mobile */
         margin: 0 auto;
     }
 
     .about-panels {
         margin-top: 18px;   /* was 22px. A smaller number moves the paragraph up */
     }
+
+    .about-panel {
+        max-width: 97%;
+        text-wrap: pretty;
+    }    
 
     .about-resume {
         margin-top: 0;
@@ -1505,7 +1517,7 @@ html.is-lens * {
     }
 
     .contact-content {
-        top: 90px;   /* space above the contact contents on a phone. Raise it to lower everything more */
+        top: 80px;   /* space above the contact contents on a phone. Raise it to lower everything more */
         flex-direction: column;   /* stacked */
         align-items: flex-start;
         gap: 40px;   /* space between the blocks */
@@ -1523,7 +1535,7 @@ html.is-lens * {
     }
 
         .contact-col {
-        gap: 12px;   /* space between Instagram and Letterboxd, and between Graphic design and Writing */
+        gap: 14px;   /* space between Instagram and Letterboxd, and between Graphic design and Writing */
     }
 
     .contact-clock {
