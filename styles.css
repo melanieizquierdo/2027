@@ -353,7 +353,7 @@ html.is-lens .cursor-glow {
 }
 
 .hero-description {
-    font: 400 clamp(18px, calc(1.6vw + 2.3px), 21px) / 1.5 'Inter', sans-serif;  /* 1st number = smallest size, 2nd = grows with the screen, 3rd = largest size */
+    font: 400 clamp(19px, calc(1.6vw + 2.3px), 21px) / 1.5 'Inter', sans-serif;  /* 1st number = smallest size, 2nd = grows with the screen, 3rd = largest size */
     letter-spacing: -0.1px;
     word-spacing: -1.1px;
     color: var(--hero-blue);
@@ -1250,17 +1250,17 @@ html.is-lens * {
         top: 50%;
         width: 100%;
         height: 1px;        /* line thickness */
-        margin-top: -0.75px;
+        margin-top: 0;      /* was -0.75px, which put the bar between pixels */
         background: currentColor;
         transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
     }
 
     .menu-bar:nth-child(1) {
-        transform: translateY(-2.25px) rotate(0deg);   /* the top line of the "=": lower the number to bring the lines closer, raise it to move them apart */
+        transform: translateY(-2px) rotate(0deg);   /* the top line of the "=" */
     }
 
     .menu-bar:nth-child(2) {
-        transform: translateY(2.25px) rotate(0deg);    /* the bottom line */
+        transform: translateY(2px) rotate(0deg);    /* the bottom line */
     }
 
     .site-navbar.menu-open .menu-bar:nth-child(1) {
@@ -1305,7 +1305,7 @@ html.is-lens * {
         /* NAVIGATION */
 
     .site-navbar {
-        padding-top: 25px;   /* it was 20px. A bigger number lowers the name and menu button */
+        padding-top: 20px;   /* it was 20px. A bigger number lowers the name and menu button */
     }
 
     .site-navbar::after {
@@ -1536,7 +1536,7 @@ html.is-lens * {
 
     .contact-content {
         top: calc(80px + 32.7vw + 10px);   /* under the Connect word */
-        bottom: 28px;   /* space between the clock and the bottom of the screen */
+        bottom: 15px;   /* space between the clock and the bottom of the screen */
         flex-direction: column;
         justify-content: flex-start;
         align-items: flex-start;
@@ -1570,7 +1570,7 @@ html.is-lens * {
     .contact-wordmark {
         font-size: 32.7vw;
         left: calc(var(--page-padding) - 0.035em);
-        top: 90px;   /* distance below the nav. raise it to lower the word */
+        top: 85px;   /* distance below the nav. raise it to lower the word */
         bottom: auto;
     }
 
