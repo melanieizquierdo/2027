@@ -1533,11 +1533,17 @@ html.is-lens * {
     }
 
     .contact-content {
-        top: 90px;   /* space above the contact contents on a phone. Raise it to lower everything more */
-        flex-direction: column;   /* stacked */
+        top: calc(80px + 32.7vw + 10px);   /* under the Connect word: its top position + its size + the space between */
+        bottom: auto;
+        flex-direction: column;
+        justify-content: flex-start;
         align-items: flex-start;
-        gap: 40px;   /* space between the blocks */
+        gap: 40px;
     }
+
+    /* .contact-message b {
+    color: var(--hero-cream);
+} */
 
     .contact-side {
         display: contents;   /* lets the clock and the links be ordered separately */
@@ -1560,6 +1566,14 @@ html.is-lens * {
         
     }
 
+
+    .contact-wordmark {
+        font-size: 32.7vw;
+        left: calc(var(--page-padding) - 0.035em);
+        top: 80px;   /* distance below the nav. raise it to lower the word */
+        bottom: auto;
+    }
+
     /* .contact-wordmark {
         left: var(--page-padding);
         right: auto;
@@ -1572,11 +1586,6 @@ html.is-lens * {
         bottom: -0.04em;
     } */
 
-        .contact-wordmark {
-        font-size: 32.7vw;
-        left: calc(var(--page-padding) - 0.035em);   /* the C's curve starts a little inside its box, so this pulls the ink onto the padding line */
-        bottom: 0.03em; 
-    }
 
     /* NO TRANSITIONS WHILE THE WINDOW IS BEING RESIZED (script.js adds this class) */
 .is-resizing *,
