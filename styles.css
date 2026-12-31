@@ -1528,13 +1528,15 @@ html.is-lens * {
        message, buttons and credit, then links, then clock */
 
     .contact-section {
-        margin-top: -10px;   /* keeps the phone spacing as it was */
+        margin-top: -20px;   /* keeps the phone spacing as it was */
         padding-top: 0;
+        height: calc(100svh - 40px);   /* shorter. raise the 100px to make it shorter still */
+        min-height: 0;
     }
 
     .contact-content {
-        top: calc(80px + 32.7vw + 10px);   /* under the Connect word: its top position + its size + the space between */
-        bottom: auto;
+        top: calc(80px + 32.7vw + 10px);   /* under the Connect word */
+        bottom: 28px;   /* space between the clock and the bottom of the screen */
         flex-direction: column;
         justify-content: flex-start;
         align-items: flex-start;
@@ -1553,7 +1555,7 @@ html.is-lens * {
         width: auto;
         margin-top: -14px;   /* moves Social and Additional up. Make it more negative for higher */
         justify-content: start;
-        column-gap: 30px;
+        column-gap: 40px;
     }
 
         .contact-col {
@@ -1562,15 +1564,13 @@ html.is-lens * {
 
     .contact-clock {
         order: 1;   /* the clock goes after the links */
-        display: none;
-        
+        margin-top: auto;   /* pushes the clock down to the bottom of the screen */
     }
-
 
     .contact-wordmark {
         font-size: 32.7vw;
         left: calc(var(--page-padding) - 0.035em);
-        top: 80px;   /* distance below the nav. raise it to lower the word */
+        top: 100px;   /* distance below the nav. raise it to lower the word */
         bottom: auto;
     }
 
