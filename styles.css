@@ -1228,7 +1228,7 @@ html.is-lens * {
         display: block;
         align-self: flex-start;
         font-size: 20px;
-        font-weight: 300;
+        font-weight: 200;
         line-height: 15px;
     }
 
@@ -1368,10 +1368,6 @@ html.is-lens * {
         padding-right: var(--page-padding);
     }
 
-        .hero-content {
-        grid-template-columns: 1fr;   /* the description can use the full width of the page content, not just the title's width */
-        justify-content: stretch;
-    }
 
 
         /* BLUE DESCRIPTIONS ON MOBILE: 16px */
@@ -1533,11 +1529,12 @@ html.is-lens * {
        message, buttons and credit, then links, then clock */
 
     .contact-section {
-        margin-top: -20px;   /* keeps the phone spacing as it was */
+        margin-top: -20px;
         padding-top: 0;
-        height: calc(100svh);   /* shorter. raise the 100px to make it shorter still */
+        height: 100svh;     /* fallback for older phones */
+        height: 100dvh;     /* the real visible height */
         min-height: 0;
-                outline: 2px solid red;   /* test only. delete after */
+        /* outline: 2px solid red; */   /* test line. you can delete it now */
     }
 
     .contact-content {
