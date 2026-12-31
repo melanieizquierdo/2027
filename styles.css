@@ -367,7 +367,7 @@ html.is-lens .cursor-glow {
 
 .hero-description-extra {
     display: block;   /* always starts on its own line, under the description */
-    margin-top: 14px;
+    margin-top: 15px;
     opacity: 65%;
 }
 
@@ -1368,6 +1368,11 @@ html.is-lens * {
         padding-right: var(--page-padding);
     }
 
+        .hero-content {
+        grid-template-columns: 1fr;   /* the description can use the full width of the page content, not just the title's width */
+        justify-content: stretch;
+    }
+
 
         /* BLUE DESCRIPTIONS ON MOBILE: 16px */
     /* BLUE DESCRIPTIONS ON MOBILE: 16px */
@@ -1489,7 +1494,7 @@ html.is-lens * {
     }
 
     .about-main {
-        --statement-size: 29px;   /* statement size on mobile */
+        --statement-size: 31px;   /* statement size on mobile */
     }
 
     .about-statement {
@@ -1532,11 +1537,12 @@ html.is-lens * {
         padding-top: 0;
         height: calc(100svh);   /* shorter. raise the 100px to make it shorter still */
         min-height: 0;
+                outline: 2px solid red;   /* test only. delete after */
     }
 
     .contact-content {
         top: calc(80px + 32.7vw + 10px);   /* under the Connect word */
-        bottom: 15px;   /* space between the clock and the bottom of the screen */
+        bottom: 20px;   /* space between the clock and the bottom of the screen */
         flex-direction: column;
         justify-content: flex-start;
         align-items: flex-start;
