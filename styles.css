@@ -1214,7 +1214,7 @@ html.is-lens * {
 
     :root {
         --page-padding: 5vw;
-        --nav-size: 13px;   /* nav and location text size on mobile */
+        --nav-size: 13.5px;   /* nav and location text size on mobile */
 
         --btn-text: 15px;   /* the blue buttons on a phone */
         --btn-h: 40px;
@@ -1228,8 +1228,10 @@ html.is-lens * {
         display: block;
         align-self: flex-start;
         font-size: 20px;
-        font-weight: 200;
+        font-weight: 300;
         line-height: 15px;
+        position: relative;
+        top: 2px;   /* moves the [=] down. raise it for lower, 0 for where it is now */
     }
 
     /* MOBILE MENU: THE ICON TURNS INTO AN X, THE BACKGROUND DROPS DOWN, THEN THE LINKS FADE IN */
@@ -1256,11 +1258,11 @@ html.is-lens * {
     }
 
     .menu-bar:nth-child(1) {
-        transform: translateY(-2px) rotate(0deg);   /* the top line of the "=" */
+        transform: translateY(-2.5px) rotate(0deg);   /* the top line. was -2.25px */
     }
 
     .menu-bar:nth-child(2) {
-        transform: translateY(2px) rotate(0deg);    /* the bottom line */
+        transform: translateY(2.5px) rotate(0deg);    /* the bottom line. was 2.25px */
     }
 
     .site-navbar.menu-open .menu-bar:nth-child(1) {
@@ -1531,8 +1533,8 @@ html.is-lens * {
     .contact-section {
         margin-top: -20px;
         padding-top: 0;
-        height: calc(100svh - 15px);    /* fallback for older phones */
-        height: calc(100dvh - 15px);    /* a little shorter than full screen */
+        height: calc(100svh - 25px);    /* fallback for older phones */
+        height: calc(100dvh - 25px);    /* a little shorter than full screen */
         min-height: 0;
     }
 
