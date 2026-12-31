@@ -353,7 +353,7 @@ html.is-lens .cursor-glow {
 }
 
 .hero-description {
-    font: 400 clamp(20px, calc(1.6vw + 2.3px), 21px) / 1.5 'Inter', sans-serif;  /* 1st number = smallest size, 2nd = grows with the screen, 3rd = largest size */
+    font: 400 clamp(19.2px, calc(1.6vw + 2.3px), 21px) / 1.5 'Inter', sans-serif;  /* 1st number = smallest size, 2nd = grows with the screen, 3rd = largest size */
     letter-spacing: -0.1px;
     word-spacing: -1.1px;
     color: var(--hero-blue);
@@ -1251,8 +1251,8 @@ html.is-lens * {
         left: 0;
         top: 50%;
         width: 100%;
-        height: 1px;        /* line thickness */
-        margin-top: 0;      /* was -0.75px, which put the bar between pixels */
+        height: 1.25px;       /* line thickness. was 1px */
+        margin-top: -0.625px; /* half of the height, so the bars stay centered */
         background: currentColor;
         transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
     }
@@ -1533,8 +1533,8 @@ html.is-lens * {
     .contact-section {
         margin-top: -20px;
         padding-top: 0;
-        height: calc(100svh - 33px);    /* fallback for older phones */
-        height: calc(100dvh - 33px);    /* a little shorter than full screen */
+        height: calc(100svh - 40px);    /* fallback for older phones */
+        height: calc(100dvh - 40px);    /* a little shorter than full screen */
         min-height: 0;
     }
 
