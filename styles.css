@@ -21,7 +21,7 @@
     /* --hero-cream: #d6d4c9; */
     /* --hero-cream: #dcdbd4; */
     --hero-cream: #e5e4e1;
-    --hero-muted: #bcbbb6;   /* the gray: labels, tabs, dates, tags and app names */
+    --hero-muted: #c4c3be;   /* the gray: labels, tabs, dates, tags and app names */
     --hero-soft: #cdcbcb;    /* the soft grey: the case study intro and the details (Figma, FigJam, 7 weeks...) */
     /* --hero-blue: #97b1c0;    the blue: descriptions and buttons */
         --hero-blue: #9eb9c8;         /* the blue: descriptions and buttons */
@@ -368,7 +368,7 @@ html.is-lens .cursor-glow {
 .hero-description-extra {
     display: block;   /* always starts on its own line, under the description */
     margin-top: 15px;
-    opacity: 65%;
+    opacity: 70%;
 }
 
 .hero-content .email-button {
@@ -803,7 +803,7 @@ html.is-lens .cursor-glow {
     margin-top: 22px;
 }
 
-@media (min-width: 761px) { .about-panels { margin-top: 20px; } }   /* it was 25px. A smaller number moves the paragraph up */
+@media (min-width: 761px) { .about-panels { margin-top: 18px; } }   /* it was 25px. A smaller number moves the paragraph up */
 
 .about-panel {
     grid-area: 1 / 1;
@@ -1504,7 +1504,7 @@ html.is-lens * {
     .about-notes {
         margin-top: var(--about-gap);
         grid-template-columns: 1fr;   /* portrait above the tabs */
-        row-gap: 30px;                /* space between the portrait and the tabs */
+        row-gap: 20px;                /* space between the portrait and the tabs */
     }
 
     .about-photo {
@@ -1514,7 +1514,7 @@ html.is-lens * {
     }
 
     .about-panels {
-        margin-top: 18px;   /* was 22px. A smaller number moves the paragraph up */
+        margin-top: 14px;   /* was 22px. A smaller number moves the paragraph up */
     }
 
     .about-panel {
