@@ -1470,7 +1470,7 @@ html.is-lens * {
         order: 2;
         max-width: none;
         margin-top: 10px;   /* fallback for older browsers */
-        font-size: 17px;    /* it was 18px */
+        font-size: 16.5px;  /* it was 17px */
     }
 
     .work-tags {
