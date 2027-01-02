@@ -1470,7 +1470,7 @@ html.is-lens * {
         order: 2;
         max-width: none;
         margin-top: 10px;   /* fallback for older browsers */
-        font-size: 18px;    /* it was clamp(16px, 3.6vw, 18px) */
+        font-size: 17px;    /* it was 18px */
     }
 
     .work-tags {
