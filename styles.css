@@ -1462,20 +1462,20 @@ html.is-lens * {
 
     .work-app {
         order: 1;
-        margin-top: 12px;   /* fallback for older browsers */
+        margin-top: 11px;   /* fallback for older browsers */
         font-size: 11px;
     }
 
     .work-title {
         order: 2;
         max-width: none;
-        margin-top: 11px;   /* fallback for older browsers */
-        font-size: clamp(16px, 3.6vw, 18px);
+        margin-top: 10px;   /* fallback for older browsers */
+        font-size: 18px;    /* it was clamp(16px, 3.6vw, 18px) */
     }
 
     .work-tags {
         order: 3;
-        margin-top: 13px;   /* fallback for older browsers */
+        margin-top: 12px;   /* fallback for older browsers */
     }
 
     /* where the browser supports it, cut the empty space above and below the letters, so every gap is exactly the same */
@@ -1488,7 +1488,7 @@ html.is-lens * {
         .work-app,
         .work-title,
         .work-tags {
-            margin-top: 16px;   /* the visible space between the picture, app name, title and tags. Change this one number */
+            margin-top: 15px;   /* the visible space between the picture, app name, title and tags. It was 13px. Change this one number */
         }
     }
 
