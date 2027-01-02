@@ -353,7 +353,7 @@ html.is-lens .cursor-glow {
 }
 
 .hero-description {
-    font: 400 clamp(18.1px, calc(1.6vw + 2.3px), 21px) / 1.5 'Inter', sans-serif;  /* 1st number = smallest size, 2nd = grows with the screen, 3rd = largest size */
+    font: 400 clamp(18px, calc(1.6vw + 2.3px), 21px) / 1.5 'Inter', sans-serif;  /* 1st number = smallest size, 2nd = grows with the screen, 3rd = largest size */
     letter-spacing: -0.1px;
     word-spacing: -1.1px;
     color: var(--hero-blue);
@@ -663,7 +663,7 @@ html.is-lens .cursor-glow {
     margin-top: 8px; /* space between app name to title: raise it to move them lower */
 
     font: 450 clamp(18px, calc(1.35vw + 3px), 20px) / 1.3 'Inter', sans-serif;
-    letter-spacing: 0em;
+    letter-spacing: -0.005em;
     color: var(--hero-cream);
     text-wrap: balance;
 }
@@ -711,7 +711,7 @@ html.is-lens .cursor-glow {
 /* THE STATEMENT: script.js brightens it word by word as you scroll */
 .about-statement {
     max-width: calc(var(--statement-size) * 24);   /* the width everything under it copies */
-    font: 500 var(--statement-size) / 1.2 'Inter', sans-serif;
+    font: 500 var(--statement-size) / 1.15 'Inter', sans-serif;
     letter-spacing: -0.04em;
     word-spacing: -0.04em; 
     color: var(--hero-cream);
@@ -1519,7 +1519,7 @@ html.is-lens * {
 
 
     .about-notes {
-        margin-top: 57px;   /* statement to picture. It was 59px */
+        margin-top: 53px;   /* statement to picture. It was 57px */
         grid-template-columns: 1fr;   /* portrait above the tabs */
         row-gap: 20px;                /* space between the portrait and the tabs */
     }
