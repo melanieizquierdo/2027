@@ -1463,7 +1463,7 @@ html.is-lens * {
     .work-app {
         order: 1;
         margin-top: 11px;   /* fallback for older browsers */
-        font-size: 11px;
+        font-size: 12px;
     }
 
     .work-title {
@@ -1493,7 +1493,7 @@ html.is-lens * {
     }
 
     .work-tag {
-        font-size: 11px;
+        font-size: 12px;
     }
 
 
