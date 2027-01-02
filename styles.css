@@ -1389,6 +1389,7 @@ html.is-lens * {
 
     .hero-description {
         text-wrap: wrap;
+        line-height: 1.4; 
     }
 
     .hero-description .fade-word {
@@ -1488,7 +1489,7 @@ html.is-lens * {
         .work-app,
         .work-title,
         .work-tags {
-            margin-top: 15px;   /* the visible space between the picture, app name, title and tags. It was 13px. Change this one number */
+            margin-top: 17px;   /* the visible space between the picture, app name, title and tags. It was 15px */
         }
     }
 
@@ -1500,7 +1501,7 @@ html.is-lens * {
     /* ABOUT: STACKED */
 
     .about-section {
-        --about-gap: 52px;   /* it was 48px. This is now the space between the description and Experience */
+        --about-gap: 50px;   /* it was 52px. Description to Experience */
 
         margin-top: -100px;   /* the same as the top padding on mobile */
         grid-template-columns: 1fr;
@@ -1519,7 +1520,7 @@ html.is-lens * {
 
 
     .about-notes {
-        margin-top: 59px;   /* the space between the statement and the picture. It was var(--about-gap) */
+        margin-top: 57px;   /* statement to picture. It was 59px */
         grid-template-columns: 1fr;   /* portrait above the tabs */
         row-gap: 20px;                /* space between the portrait and the tabs */
     }
