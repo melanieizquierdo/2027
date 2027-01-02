@@ -1438,13 +1438,16 @@ html.is-lens * {
     }
 
     .work-grid {
-        gap: 20px;
+        /* gap: 20px; */
+        gap: 5.5vw;   /* the space between cards. It was 7vw, and 20px before that. Don't go below 5.45vw or a strip of the previous card shows at the left */
+        padding-right: calc((100vw - (100vw - 2 * var(--page-padding)) * 0.99) / 2);   /* the last card stops centered, like the About picture */
         margin-top: 0;   /* on phones the cards are centered, so they no longer follow the title's top */
         top: 15px;   /* moves the cards down. A bigger number is lower */
     }
 
     .work-card {
-        flex-basis: min(88vw, 470px);   /* card width on mobile: 88% of the screen, never wider than 470px */
+        /* flex-basis: min(88vw, 470px);   card width on mobile: 88% of the screen, never wider than 470px */
+        flex-basis: calc((100vw - 2 * var(--page-padding)) * 0.99);   /* the same width as the About picture: 99% of the page content. It was min(88vw, 470px) */
     }
 
     .work-image {
