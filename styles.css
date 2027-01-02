@@ -353,7 +353,7 @@ html.is-lens .cursor-glow {
 }
 
 .hero-description {
-    font: 400 clamp(18.2px, calc(1.6vw + 2.3px), 21px) / 1.5 'Inter', sans-serif;  /* 1st number = smallest size, 2nd = grows with the screen, 3rd = largest size */
+    font: 400 clamp(18.1px, calc(1.6vw + 2.3px), 21px) / 1.5 'Inter', sans-serif;  /* 1st number = smallest size, 2nd = grows with the screen, 3rd = largest size */
     letter-spacing: -0.1px;
     word-spacing: -1.1px;
     color: var(--hero-blue);
@@ -663,7 +663,7 @@ html.is-lens .cursor-glow {
     margin-top: 8px; /* space between app name to title: raise it to move them lower */
 
     font: 450 clamp(18px, calc(1.35vw + 3px), 20px) / 1.3 'Inter', sans-serif;
-    letter-spacing: -0.01em;
+    letter-spacing: 0em;
     color: var(--hero-cream);
     text-wrap: balance;
 }
@@ -1470,7 +1470,7 @@ html.is-lens * {
         order: 2;
         max-width: none;
         margin-top: 10px;   /* fallback for older browsers */
-        font-size: 16.5px;  /* it was 17px */
+        font-size: 16.8px;  /* it was 17px */
     }
 
     .work-tags {
