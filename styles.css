@@ -1500,7 +1500,7 @@ html.is-lens * {
     /* ABOUT: STACKED */
 
     .about-section {
-        --about-gap: 48px;   /* the space between the statement and the portrait, and between the description and Experience. Change this one number */
+        --about-gap: 52px;   /* it was 48px. This is now the space between the description and Experience */
 
         margin-top: -100px;   /* the same as the top padding on mobile */
         grid-template-columns: 1fr;
@@ -1519,7 +1519,7 @@ html.is-lens * {
 
 
     .about-notes {
-        margin-top: var(--about-gap);
+        margin-top: 59px;   /* the space between the statement and the picture. It was var(--about-gap) */
         grid-template-columns: 1fr;   /* portrait above the tabs */
         row-gap: 20px;                /* space between the portrait and the tabs */
     }
@@ -1548,7 +1548,7 @@ html.is-lens * {
        message, buttons and credit, then links, then clock */
 
     .contact-section {
-        margin-top: -20px;
+        margin-top: -10px;
         padding-top: 0;
         height: calc(100svh - 40px);    /* fallback for older phones */
         height: calc(100dvh - 40px);    /* a little shorter than full screen */
