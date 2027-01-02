@@ -939,9 +939,9 @@ height: calc(100svh - 90px);
 
 .contact-message,
 .contact-credit {
-    font: 400 clamp(18.2px, calc(1.6vw + 2.3px), 21px) / 1.5 'Inter', sans-serif;   /* the same numbers as .hero-description */
+    font: 400 clamp(16px, calc(1.4vw + 1px), 19px) / 1.45 'Inter', sans-serif;   /* description size: the same as the hero description */
     letter-spacing: -0.1px;
-    word-spacing: -1.1px;
+    word-spacing: -1px;
     color: var(--hero-blue);
 }
 
@@ -1374,13 +1374,10 @@ html.is-lens * {
 
         /* BLUE DESCRIPTIONS ON MOBILE: 16px */
     /* BLUE DESCRIPTIONS ON MOBILE: 16px */
-    .about-panel {
-        font-size: 16px;
-        text-wrap: wrap;
-    }
-
+    .about-panel,
     .contact-message,
     .contact-credit {
+        font-size: 16px;
         text-wrap: wrap;
     }
 
@@ -1609,7 +1606,6 @@ html.is-lens * {
 }
 
 }
-
 
 
 
