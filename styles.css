@@ -1439,7 +1439,7 @@ html.is-lens * {
 
     .work-grid {
         /* gap: 20px; */
-        gap: 5.5vw;   /* the space between cards. It was 7vw, and 20px before that. Don't go below 5.45vw or a strip of the previous card shows at the left */
+        gap: 6vw;   /* the space between cards. It was 7vw, and 20px before that. Don't go below 5.45vw or a strip of the previous card shows at the left */
         padding-right: calc((100vw - (100vw - 2 * var(--page-padding)) * 0.99) / 2);   /* the last card stops centered, like the About picture */
         margin-top: 0;   /* on phones the cards are centered, so they no longer follow the title's top */
         top: 15px;   /* moves the cards down. A bigger number is lower */
@@ -1462,20 +1462,34 @@ html.is-lens * {
 
     .work-app {
         order: 1;
-        margin-top: 16px;
+        margin-top: 12px;   /* fallback for older browsers */
         font-size: 11px;
     }
 
     .work-title {
         order: 2;
         max-width: none;
-        margin-top: 10px;
+        margin-top: 11px;   /* fallback for older browsers */
         font-size: clamp(16px, 3.6vw, 18px);
     }
 
     .work-tags {
         order: 3;
-        margin-top: 14px;
+        margin-top: 13px;   /* fallback for older browsers */
+    }
+
+    /* where the browser supports it, cut the empty space above and below the letters, so every gap is exactly the same */
+    @supports (text-box: trim-both cap alphabetic) {
+        .work-app,
+        .work-title {
+            text-box: trim-both cap alphabetic;
+        }
+
+        .work-app,
+        .work-title,
+        .work-tags {
+            margin-top: 16px;   /* the visible space between the picture, app name, title and tags. Change this one number */
+        }
     }
 
     .work-tag {
